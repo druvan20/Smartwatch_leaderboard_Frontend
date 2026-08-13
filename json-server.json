@@ -1,0 +1,3438 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "email": "alex.smith1@example.com",
+      "fullName": "Alex Smith",
+      "phone": "690-933-8847",
+      "city": "Bengaluru",
+      "region": "APAC",
+      "password": "Password@123",
+      "role": "ROLE_ADMIN"
+    },
+    {
+      "id": 2,
+      "email": "jane.wilson2@example.com",
+      "fullName": "Jane Wilson",
+      "phone": "370-436-7306",
+      "city": "Bengaluru",
+      "region": "APAC",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 3,
+      "email": "chris.jones3@example.com",
+      "fullName": "Chris Jones",
+      "phone": "763-643-7475",
+      "city": "Bengaluru",
+      "region": "APAC",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 4,
+      "fullName": "Druva",
+      "email": "druv123@gmail.com",
+      "phone": "6361967955",
+      "city": "Mysore",
+      "region": "APAC",
+      "password": "Dr@20102004",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 5,
+      "fullName": "joe",
+      "email": "joe@gmail.com",
+      "phone": "6909338978",
+      "city": "Hyderbad",
+      "region": "APAC",
+      "password": "Joe@1234",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 6,
+      "fullName": "Noah Miller",
+      "email": "noah.miller6@example.com",
+      "phone": "+1-555-1006",
+      "city": "Bengaluru",
+      "region": "EMEA",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 7,
+      "fullName": "Olivia Garcia",
+      "email": "olivia.garcia7@example.com",
+      "phone": "+1-555-1007",
+      "city": "Bengaluru",
+      "region": "AMER",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 8,
+      "fullName": "Liam Martinez",
+      "email": "liam.martinez8@example.com",
+      "phone": "+1-555-1008",
+      "city": "Bengaluru",
+      "region": "APAC",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 9,
+      "fullName": "Sophia Anderson",
+      "email": "sophia.anderson9@example.com",
+      "phone": "+1-555-1009",
+      "city": "Bengaluru",
+      "region": "EMEA",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 10,
+      "fullName": "Mason Jones",
+      "email": "mason.jones10@example.com",
+      "phone": "+1-555-1010",
+      "city": "Bengaluru",
+      "region": "AMER",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 11,
+      "fullName": "Ava Wilson",
+      "email": "ava.wilson11@example.com",
+      "phone": "+1-555-1011",
+      "city": "Bengaluru",
+      "region": "APAC",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 12,
+      "fullName": "Ethan Brown",
+      "email": "ethan.brown12@example.com",
+      "phone": "+1-555-1012",
+      "city": "Bengaluru",
+      "region": "EMEA",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 13,
+      "fullName": "Mia Davis",
+      "email": "mia.davis13@example.com",
+      "phone": "+1-555-1013",
+      "city": "Bengaluru",
+      "region": "AMER",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 14,
+      "fullName": "Lucas Miller",
+      "email": "lucas.miller14@example.com",
+      "phone": "+1-555-1014",
+      "city": "Bengaluru",
+      "region": "APAC",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 15,
+      "fullName": "Harper Garcia",
+      "email": "harper.garcia15@example.com",
+      "phone": "+1-555-1015",
+      "city": "Bengaluru",
+      "region": "EMEA",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 16,
+      "fullName": "Logan Martinez",
+      "email": "logan.martinez16@example.com",
+      "phone": "+1-555-1016",
+      "city": "Bengaluru",
+      "region": "AMER",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 17,
+      "fullName": "Ella Anderson",
+      "email": "ella.anderson17@example.com",
+      "phone": "+1-555-1017",
+      "city": "Bengaluru",
+      "region": "APAC",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 18,
+      "fullName": "Chris Jones",
+      "email": "chris.jones18@example.com",
+      "phone": "+1-555-1018",
+      "city": "Bengaluru",
+      "region": "EMEA",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 19,
+      "fullName": "Jane Wilson",
+      "email": "jane.wilson19@example.com",
+      "phone": "+1-555-1019",
+      "city": "Bengaluru",
+      "region": "AMER",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 20,
+      "fullName": "David Brown",
+      "email": "david.brown20@example.com",
+      "phone": "+1-555-1020",
+      "city": "Bengaluru",
+      "region": "APAC",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    },
+    {
+      "id": 21,
+      "fullName": "Emma Davis",
+      "email": "emma.davis21@example.com",
+      "phone": "+1-555-1021",
+      "city": "Bengaluru",
+      "region": "EMEA",
+      "password": "Password@123",
+      "role": "ROLE_USER"
+    }
+  ],
+  "devices": [
+    {
+      "id": 1,
+      "name": "Evening Watch 336",
+      "manufacturer": "FitCo",
+      "featureTags": [
+        "HRM",
+        "STEPS",
+        "RESPIRATORY_RATE",
+        "BLOOD_PRESSURE"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Active Watch 970",
+      "manufacturer": "Pebble",
+      "featureTags": [
+        "RESPIRATORY_RATE",
+        "TEMPERATURE",
+        "HRM",
+        "ECG",
+        "SLEEP",
+        "SPO2"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Tracker Pro 812",
+      "manufacturer": "BioWatch",
+      "featureTags": [
+        "STEPS",
+        "HRM",
+        "GPS",
+        "VO2_MAX"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Health Band 204",
+      "manufacturer": "Healthify",
+      "featureTags": [
+        "STEPS",
+        "SLEEP",
+        "HRV",
+        "STRESS"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": 1,
+      "name": "Morning Journey",
+      "description": "Complete 500 steps daily for 3 days.",
+      "targetSteps": 500,
+      "duration": 3,
+      "active": true,
+      "requiredTags": [
+        "STEPS"
+      ],
+      "outcome": {
+        "reward": "Level1"
+      },
+      "region": "APAC"
+    },
+    {
+      "id": 2,
+      "name": "Weekly Journey",
+      "description": "Complete 1000 steps in a day.",
+      "targetSteps": 1000,
+      "duration": 1,
+      "active": false,
+      "requiredTags": [
+        "STEPS"
+      ],
+      "outcome": {
+        "reward": "Level1",
+        "penalty": "Level0"
+      },
+      "region": "APAC",
+      "points": 100
+    },
+    {
+      "id": 3,
+      "name": "Evening Quest",
+      "description": "Complete 2000 steps daily 5 days.",
+      "targetSteps": 2000,
+      "duration": 5,
+      "active": true,
+      "requiredTags": [
+        "STEPS"
+      ],
+      "outcome": {
+        "reward": "Level2",
+        "penalty": "Level1"
+      },
+      "region": "APAC",
+      "points": 200
+    },
+    {
+      "id": 4,
+      "name": "Global Marathon",
+      "description": "Complete 3000 steps daily 7 days.",
+      "targetSteps": 3000,
+      "duration": 7,
+      "active": true,
+      "requiredTags": [
+        "STEPS"
+      ],
+      "outcome": {
+        "reward": "Level3",
+        "penalty": "Level2"
+      },
+      "region": "APAC"
+    },
+    {
+      "id": 5,
+      "name": "Active Run",
+      "description": "Complete 5000 steps daily 10 days.",
+      "targetSteps": 5000,
+      "duration": 10,
+      "active": true,
+      "requiredTags": [
+        "STEPS"
+      ],
+      "outcome": {
+        "reward": "Level4",
+        "penalty": "Level3"
+      },
+      "region": "APAC"
+    },
+    {
+      "id": 6,
+      "name": "food",
+      "description": "yed easdbg waeHJBDG",
+      "targetSteps": 500,
+      "duration": 3,
+      "active": true,
+      "requiredTags": [
+        "STEPS"
+      ],
+      "points": 50,
+      "outcome": {
+        "reward": "Level1"
+      },
+      "region": "APAC"
+    },
+    {
+      "id": 7,
+      "name": "Early Morning Run",
+      "description": "Early Morning Run between 4 AM to 6 AM",
+      "targetSteps": 5000,
+      "duration": 3,
+      "active": true,
+      "requiredTags": [
+        "STEPS",
+        "SPO2"
+      ],
+      "points": 100,
+      "outcome": {
+        "reward": "Level1"
+      },
+      "region": "APAC"
+    }
+  ],
+  "challenges": [
+    {
+      "id": 1,
+      "name": "Endurance Challenge",
+      "description": "A fun and exciting challenge.",
+      "scope": "FRIENDLY",
+      "status": "ACTIVE",
+      "ownerUserId": 3,
+      "taskId": 1,
+      "region": "APAC",
+      "startAt": "2026-05-22T08:02:37Z",
+      "endAt": "2026-06-15T08:02:37Z",
+      "requiredTags": [
+        "STEPS"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Fit Quest",
+      "description": "Regional fitness quest.",
+      "scope": "REGIONAL",
+      "status": "ACTIVE",
+      "ownerUserId": 1,
+      "taskId": 2,
+      "region": "APAC",
+      "startAt": "2026-04-01T08:00:00Z",
+      "endAt": "2026-07-01T08:00:00Z",
+      "requiredTags": [
+        "STEPS",
+        "HRM"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Global Sprint",
+      "description": "Worldwide sprint challenge.",
+      "scope": "GLOBAL",
+      "status": "ACTIVE",
+      "ownerUserId": 1,
+      "taskId": 4,
+      "region": "GLOBAL",
+      "startAt": "2026-03-01T08:00:00Z",
+      "endAt": "2026-05-01T08:00:00Z",
+      "requiredTags": [
+        "STEPS"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Weekend Warriors",
+      "description": "Closed weekend event.",
+      "scope": "FRIENDLY",
+      "status": "CLOSED",
+      "ownerUserId": 2,
+      "taskId": 3,
+      "region": "APAC",
+      "startAt": "2026-01-01T08:00:00Z",
+      "endAt": "2026-02-01T08:00:00Z",
+      "requiredTags": [
+        "STEPS"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Afternoon Runing",
+      "description": "Running after the meal for 2kms",
+      "scope": "GLOBAL",
+      "status": "ACTIVE",
+      "ownerUserId": 1,
+      "taskId": 1,
+      "region": "APAC",
+      "startAt": "2026-06-03T07:00",
+      "endAt": "2026-06-04T00:00",
+      "requiredTags": [
+        "HRM",
+        "STEPS"
+      ]
+    }
+  ],
+  "taskParticipants": [
+    {
+      "taskId": 1,
+      "userId": 2,
+      "joinedAt": "2026-05-20T10:00:00Z"
+    },
+    {
+      "taskId": 1,
+      "userId": 3,
+      "joinedAt": "2026-05-21T10:00:00Z"
+    },
+    {
+      "taskId": 2,
+      "userId": 2,
+      "joinedAt": "2026-05-22T10:00:00Z"
+    }
+  ],
+  "challengeParticipants": [
+    {
+      "challengeId": 1,
+      "userId": 2,
+      "joinedAt": "2026-05-23T10:00:00Z"
+    },
+    {
+      "challengeId": 2,
+      "userId": 3,
+      "joinedAt": "2026-05-24T10:00:00Z"
+    },
+    {
+      "challengeId": 1,
+      "userId": 4,
+      "joinedAt": "2026-06-02T17:08:24.125Z"
+    },
+    {
+      "challengeId": 2,
+      "userId": 4,
+      "joinedAt": "2026-06-02T17:08:47.671Z"
+    },
+    {
+      "challengeId": 1,
+      "userId": 5,
+      "joinedAt": "2026-06-03T04:22:37.447Z"
+    },
+    {
+      "challengeId": 2,
+      "userId": 5,
+      "joinedAt": "2026-06-03T04:23:14.425Z"
+    }
+  ],
+  "userDevices": [
+    {
+      "userId": 2,
+      "deviceId": 1
+    },
+    {
+      "userId": 3,
+      "deviceId": 2
+    }
+  ],
+  "taskUserProgress": [
+    {
+      "userId": 2,
+      "taskId": 1,
+      "currentSteps": 100,
+      "completed": false
+    },
+    {
+      "userId": 2,
+      "taskId": 2,
+      "currentSteps": 360,
+      "completed": false
+    },
+    {
+      "userId": 2,
+      "taskId": 3,
+      "currentSteps": 1040,
+      "completed": false
+    },
+    {
+      "userId": 2,
+      "taskId": 4,
+      "currentSteps": 2039,
+      "completed": false
+    },
+    {
+      "userId": 2,
+      "taskId": 5,
+      "currentSteps": 4200,
+      "completed": false
+    },
+    {
+      "userId": 4,
+      "taskId": 1,
+      "currentSteps": 500,
+      "completed": true
+    },
+    {
+      "userId": 4,
+      "taskId": 2,
+      "currentSteps": 1000,
+      "completed": true
+    },
+    {
+      "userId": 4,
+      "taskId": 3,
+      "currentSteps": 1040,
+      "completed": false
+    },
+    {
+      "userId": 4,
+      "taskId": 4,
+      "currentSteps": 3000,
+      "completed": true
+    },
+    {
+      "userId": 4,
+      "taskId": 5,
+      "currentSteps": 5000,
+      "completed": true
+    },
+    {
+      "userId": 4,
+      "taskId": 6,
+      "currentSteps": 500,
+      "completed": true
+    },
+    {
+      "userId": 5,
+      "taskId": 1,
+      "currentSteps": 500,
+      "completed": true
+    },
+    {
+      "userId": 5,
+      "taskId": 2,
+      "currentSteps": 1000,
+      "completed": true
+    },
+    {
+      "userId": 5,
+      "taskId": 4,
+      "currentSteps": 3000,
+      "completed": true
+    },
+    {
+      "userId": 5,
+      "taskId": 5,
+      "currentSteps": 5000,
+      "completed": true
+    },
+    {
+      "userId": 5,
+      "taskId": 6,
+      "currentSteps": 500,
+      "completed": true
+    },
+    {
+      "userId": 1,
+      "taskId": 1,
+      "currentSteps": 500,
+      "completed": true
+    },
+    {
+      "userId": 1,
+      "taskId": 3,
+      "currentSteps": 2000,
+      "completed": true
+    },
+    {
+      "userId": 1,
+      "taskId": 4,
+      "currentSteps": 3000,
+      "completed": true
+    },
+    {
+      "userId": 1,
+      "taskId": 5,
+      "currentSteps": 5000,
+      "completed": true
+    },
+    {
+      "userId": 1,
+      "taskId": 6,
+      "currentSteps": 500,
+      "completed": true
+    }
+  ],
+  "userProgress": [
+    {
+      "userId": 1,
+      "totalPoints": 3053,
+      "activities": [
+        {
+          "id": 16,
+          "activityDate": "2026-06-03",
+          "stepCountValue": 13522,
+          "hrm": 72,
+          "spo2": 98,
+          "goalStatus": "Goal Met",
+          "pointsEst": 135
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-06-03",
+          "stepCountValue": 13000,
+          "hrm": 65,
+          "spo2": 98,
+          "goalStatus": "Goal Met",
+          "pointsEst": 130
+        },
+        {
+          "id": 1,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 7722
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 8186
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 11240
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 10580
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 9840
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 11020
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 10100
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 8900
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 4800
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer"
+      ]
+    },
+    {
+      "userId": 4,
+      "totalPoints": 3247,
+      "activities": [
+        {
+          "id": 4,
+          "activityDate": "2026-06-03",
+          "stepCountValue": 12000,
+          "hrm": 72,
+          "spo2": 98,
+          "goalStatus": "Goal Met",
+          "pointsEst": 120
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-06-02",
+          "stepCountValue": 12722,
+          "hrm": 80,
+          "spo2": 98,
+          "goalStatus": "Goal Met",
+          "pointsEst": 127
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-06-03",
+          "stepCountValue": 11922,
+          "hrm": 72,
+          "spo2": 98,
+          "goalStatus": "Goal Met",
+          "pointsEst": 119
+        },
+        {
+          "id": 1,
+          "activityDate": "2026-06-03",
+          "stepCountValue": 8122,
+          "hrm": 70,
+          "spo2": 98,
+          "goalStatus": "Near Goal",
+          "pointsEst": 81
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior"
+      ]
+    },
+    {
+      "userId": 2,
+      "totalPoints": 2000,
+      "activities": [],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior"
+      ]
+    },
+    {
+      "userId": 3,
+      "totalPoints": 2400,
+      "activities": [],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior"
+      ]
+    },
+    {
+      "userId": 5,
+      "totalPoints": 3305,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-06-03",
+          "stepCountValue": 10522,
+          "hrm": 79,
+          "spo2": 98,
+          "goalStatus": "Goal Met",
+          "pointsEst": 105
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior"
+      ]
+    },
+    {
+      "userId": 6,
+      "totalPoints": 2720,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer",
+        "Goal-Getter",
+        "Night Owl"
+      ]
+    },
+    {
+      "userId": 7,
+      "totalPoints": 2600,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer",
+        "Goal-Getter"
+      ]
+    },
+    {
+      "userId": 8,
+      "totalPoints": 2480,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        },
+        {
+          "id": 31,
+          "activityDate": "2026-05--2",
+          "stepCountValue": 8000
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer",
+        "Goal-Getter"
+      ]
+    },
+    {
+      "userId": 9,
+      "totalPoints": 2360,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        },
+        {
+          "id": 31,
+          "activityDate": "2026-05--2",
+          "stepCountValue": 8000
+        },
+        {
+          "id": 32,
+          "activityDate": "2026-05--3",
+          "stepCountValue": 8100
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer",
+        "Goal-Getter"
+      ]
+    },
+    {
+      "userId": 10,
+      "totalPoints": 2240,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        },
+        {
+          "id": 31,
+          "activityDate": "2026-05--2",
+          "stepCountValue": 8000
+        },
+        {
+          "id": 32,
+          "activityDate": "2026-05--3",
+          "stepCountValue": 8100
+        },
+        {
+          "id": 33,
+          "activityDate": "2026-05--4",
+          "stepCountValue": 8200
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer",
+        "Goal-Getter"
+      ]
+    },
+    {
+      "userId": 11,
+      "totalPoints": 2120,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        },
+        {
+          "id": 31,
+          "activityDate": "2026-05--2",
+          "stepCountValue": 8000
+        },
+        {
+          "id": 32,
+          "activityDate": "2026-05--3",
+          "stepCountValue": 8100
+        },
+        {
+          "id": 33,
+          "activityDate": "2026-05--4",
+          "stepCountValue": 8200
+        },
+        {
+          "id": 34,
+          "activityDate": "2026-05--5",
+          "stepCountValue": 8300
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer",
+        "Goal-Getter"
+      ]
+    },
+    {
+      "userId": 12,
+      "totalPoints": 2000,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer"
+      ]
+    },
+    {
+      "userId": 13,
+      "totalPoints": 1880,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer"
+      ]
+    },
+    {
+      "userId": 14,
+      "totalPoints": 1760,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer"
+      ]
+    },
+    {
+      "userId": 15,
+      "totalPoints": 1640,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer"
+      ]
+    },
+    {
+      "userId": 16,
+      "totalPoints": 1520,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior",
+        "Consistent Performer"
+      ]
+    },
+    {
+      "userId": 17,
+      "totalPoints": 1400,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior"
+      ]
+    },
+    {
+      "userId": 18,
+      "totalPoints": 1280,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        },
+        {
+          "id": 31,
+          "activityDate": "2026-05--2",
+          "stepCountValue": 8000
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior"
+      ]
+    },
+    {
+      "userId": 19,
+      "totalPoints": 1160,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        },
+        {
+          "id": 31,
+          "activityDate": "2026-05--2",
+          "stepCountValue": 8000
+        },
+        {
+          "id": 32,
+          "activityDate": "2026-05--3",
+          "stepCountValue": 8100
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior"
+      ]
+    },
+    {
+      "userId": 20,
+      "totalPoints": 1040,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        },
+        {
+          "id": 31,
+          "activityDate": "2026-05--2",
+          "stepCountValue": 8000
+        },
+        {
+          "id": 32,
+          "activityDate": "2026-05--3",
+          "stepCountValue": 8100
+        },
+        {
+          "id": 33,
+          "activityDate": "2026-05--4",
+          "stepCountValue": 8200
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior"
+      ]
+    },
+    {
+      "userId": 21,
+      "totalPoints": 920,
+      "activities": [
+        {
+          "id": 1,
+          "activityDate": "2026-05-28",
+          "stepCountValue": 5000
+        },
+        {
+          "id": 2,
+          "activityDate": "2026-05-27",
+          "stepCountValue": 5100
+        },
+        {
+          "id": 3,
+          "activityDate": "2026-05-26",
+          "stepCountValue": 5200
+        },
+        {
+          "id": 4,
+          "activityDate": "2026-05-25",
+          "stepCountValue": 5300
+        },
+        {
+          "id": 5,
+          "activityDate": "2026-05-24",
+          "stepCountValue": 5400
+        },
+        {
+          "id": 6,
+          "activityDate": "2026-05-23",
+          "stepCountValue": 5500
+        },
+        {
+          "id": 7,
+          "activityDate": "2026-05-22",
+          "stepCountValue": 5600
+        },
+        {
+          "id": 8,
+          "activityDate": "2026-05-21",
+          "stepCountValue": 5700
+        },
+        {
+          "id": 9,
+          "activityDate": "2026-05-20",
+          "stepCountValue": 5800
+        },
+        {
+          "id": 10,
+          "activityDate": "2026-05-19",
+          "stepCountValue": 5900
+        },
+        {
+          "id": 11,
+          "activityDate": "2026-05-18",
+          "stepCountValue": 6000
+        },
+        {
+          "id": 12,
+          "activityDate": "2026-05-17",
+          "stepCountValue": 6100
+        },
+        {
+          "id": 13,
+          "activityDate": "2026-05-16",
+          "stepCountValue": 6200
+        },
+        {
+          "id": 14,
+          "activityDate": "2026-05-15",
+          "stepCountValue": 6300
+        },
+        {
+          "id": 15,
+          "activityDate": "2026-05-14",
+          "stepCountValue": 6400
+        },
+        {
+          "id": 16,
+          "activityDate": "2026-05-13",
+          "stepCountValue": 6500
+        },
+        {
+          "id": 17,
+          "activityDate": "2026-05-12",
+          "stepCountValue": 6600
+        },
+        {
+          "id": 18,
+          "activityDate": "2026-05-11",
+          "stepCountValue": 6700
+        },
+        {
+          "id": 19,
+          "activityDate": "2026-05-10",
+          "stepCountValue": 6800
+        },
+        {
+          "id": 20,
+          "activityDate": "2026-05-09",
+          "stepCountValue": 6900
+        },
+        {
+          "id": 21,
+          "activityDate": "2026-05-08",
+          "stepCountValue": 7000
+        },
+        {
+          "id": 22,
+          "activityDate": "2026-05-07",
+          "stepCountValue": 7100
+        },
+        {
+          "id": 23,
+          "activityDate": "2026-05-06",
+          "stepCountValue": 7200
+        },
+        {
+          "id": 24,
+          "activityDate": "2026-05-05",
+          "stepCountValue": 7300
+        },
+        {
+          "id": 25,
+          "activityDate": "2026-05-04",
+          "stepCountValue": 7400
+        },
+        {
+          "id": 26,
+          "activityDate": "2026-05-03",
+          "stepCountValue": 7500
+        },
+        {
+          "id": 27,
+          "activityDate": "2026-05-02",
+          "stepCountValue": 7600
+        },
+        {
+          "id": 28,
+          "activityDate": "2026-05-01",
+          "stepCountValue": 7700
+        },
+        {
+          "id": 29,
+          "activityDate": "2026-05-00",
+          "stepCountValue": 7800
+        },
+        {
+          "id": 30,
+          "activityDate": "2026-05--1",
+          "stepCountValue": 7900
+        },
+        {
+          "id": 31,
+          "activityDate": "2026-05--2",
+          "stepCountValue": 8000
+        },
+        {
+          "id": 32,
+          "activityDate": "2026-05--3",
+          "stepCountValue": 8100
+        },
+        {
+          "id": 33,
+          "activityDate": "2026-05--4",
+          "stepCountValue": 8200
+        },
+        {
+          "id": 34,
+          "activityDate": "2026-05--5",
+          "stepCountValue": 8300
+        }
+      ],
+      "rewards": [
+        "Early Bird",
+        "Weekend Warrior"
+      ]
+    }
+  ],
+  "token": {
+    "accessToken": "session-id-placeholder",
+    "refreshToken": "refresh-placeholder",
+    "tokenType": "Session"
+  },
+  "apiMessage": {
+    "message": "Operation completed successfully."
+  },
+  "health": {
+    "status": "UP",
+    "timestamp": "2026-06-02T00:00:00.000Z"
+  }
+}

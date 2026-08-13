@@ -1,0 +1,113 @@
+<section class="page-container task-form-page">
+  <p class="breadcrumb">Tasks / {{ isEdit ? 'Edit Task' : 'Create Task' }}</p>
+  <h1 class="page-title">{{ pageTitle }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form-card app-card">
+    <div class="form-grid">
+      <app-labeled-field
+        label="Task Name"
+        inputId="task-name"
+        [required]="true"
+        [error]="fieldError('name', 'Enter a task name (at least 3 characters).')"
+      >
+        <input id="task-name" class="sw-input" type="text" formControlName="name" placeholder="e.g. Morning Journey" />
+      </app-labeled-field>
+
+      <app-labeled-field
+        label="Points"
+        inputId="task-points"
+        [required]="true"
+        [error]="fieldError('points', 'Points must be at least 1.')"
+      >
+        <input
+          id="task-points"
+          class="sw-input"
+          type="number"
+          formControlName="points"
+          min="1"
+          title="Points"
+          placeholder="Points"
+          aria-labelledby="task-points-label"
+        />
+      </app-labeled-field>
+
+      <app-labeled-field
+        label="Target Steps"
+        inputId="task-target-steps"
+        [required]="true"
+        [error]="fieldError('targetSteps', 'Target steps must be at least 1.')"
+      >
+        <div class="stepper-input">
+          <input
+            id="task-target-steps"
+            class="stepper-input__field"
+            type="number"
+            formControlName="targetSteps"
+            min="1"
+            title="Target Steps"
+            placeholder="Target steps"
+            aria-labelledby="task-target-steps-label"
+          />
+          <div class="stepper-input__controls" aria-hidden="true">
+            <button type="button" class="stepper-btn" (click)="adjustSteps(-1)" aria-label="Decrease target steps">
+              −
+            </button>
+            <button type="button" class="stepper-btn" (click)="adjustSteps(1)" aria-label="Increase target steps">
+              +
+            </button>
+          </div>
+        </div>
+      </app-labeled-field>
+
+      <div class="status-field">
+        <label class="status-field__label">Task Status</label>
+        <div class="status-field__control">
+          <mat-slide-toggle formControlName="active" [hideIcon]="true" />
+          <span class="status-field__text" [class.is-active]="form.controls.active.value">
+            {{ form.controls.active.value ? 'Active' : 'Inactive' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <app-labeled-field
+      label="Description"
+      inputId="task-description"
+      [required]="true"
+      class="description-field"
+      [error]="fieldError('description', 'Description is required (at least 10 characters).')"
+    >
+      <textarea
+        id="task-description"
+        class="sw-input sw-textarea"
+        rows="4"
+        formControlName="description"
+        title="Description"
+        placeholder="Describe the task..."
+        aria-labelledby="task-description-label"
+      ></textarea>
+    </app-labeled-field>
+
+    <app-feature-tag-selector formControlName="requiredTags" label="Required Sensor Tags" />
+    @if (form.controls.requiredTags.touched && form.controls.requiredTags.invalid) {
+      <p class="tags-error">Select at least one sensor tag.</p>
+    }
+
+    <div class="form-actions">
+      @if (isEdit) {
+        <button type="button" class="btn-delete" (click)="deleteTask()" [disabled]="loading">
+          <mat-icon aria-hidden="true">delete_outline</mat-icon>
+          Delete Task
+        </button>
+      }
+      <a class="btn-cancel" routerLink="/admin/tasks">Cancel</a>
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        @if (loading) {
+          <mat-spinner diameter="18" />
+        } @else {
+          {{ isEdit ? 'Save Changes' : 'Create Task' }}
+        }
+      </button>
+    </div>
+  </form>
+</section>

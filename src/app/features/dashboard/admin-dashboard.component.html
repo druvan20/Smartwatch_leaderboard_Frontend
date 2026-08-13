@@ -1,0 +1,48 @@
+<section class="admin-dashboard page-shell">
+  <header class="hero app-card">
+    <div>
+      <p class="role-tag">Admin</p>
+      <h1>{{ greeting() }}, {{ user()?.fullName?.split(' ')?.[0] ?? 'Admin' }}</h1>
+      <p class="hero-sub">Manage tasks, challenges, devices, and batch jobs for the platform.</p>
+    </div>
+  </header>
+
+  <div class="action-grid">
+    <app-quick-action-card
+      title="Manage Tasks"
+      description="Create, edit, and delete platform tasks"
+      link="/admin/tasks"
+      icon="task_alt"
+    />
+    <app-quick-action-card
+      title="Manage Challenges"
+      description="Create and configure challenges"
+      link="/challenges"
+      icon="emoji_events"
+    />
+    <app-quick-action-card
+      title="Register Devices"
+      description="Register smartwatches and assign users"
+      link="/admin/devices"
+      icon="watch"
+    />
+    <app-quick-action-card
+      title="Leaderboard"
+      description="View rankings and trigger rank job"
+      link="/leaderboard"
+      icon="leaderboard"
+    />
+    <app-quick-action-card
+      title="Admin Profile"
+      description="Trigger rank & gamification jobs"
+      link="/admin/profile"
+      icon="admin_panel_settings"
+    />
+    <app-quick-action-card
+      title="Manage Users"
+      description="View all users with points & badges"
+      link="/admin/users"
+      icon="group"
+    />
+  </div>
+</section>

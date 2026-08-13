@@ -1,0 +1,96 @@
+<app-auth-layout mobileTitle="Create your account">
+  <div class="auth-form-wrap">
+    <header class="auth-header">
+      <h2>Create Account</h2>
+      <p>Fill in your details to get started</p>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <div class="form-grid">
+        <app-labeled-field label="Full Name" fieldShape="pill" [required]="true" [error]="fieldError('fullName')">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput formControlName="fullName" placeholder="Alex Smith" />
+          </mat-form-field>
+        </app-labeled-field>
+
+        <app-labeled-field label="Email Address" fieldShape="pill" [required]="true" [error]="fieldError('email')">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput type="email" formControlName="email" placeholder="Enter your email..." />
+          </mat-form-field>
+        </app-labeled-field>
+
+        <app-labeled-field label="Phone" fieldShape="pill" [required]="true" [error]="fieldError('phone')">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput formControlName="phone" placeholder="+91 690-933-8847" />
+          </mat-form-field>
+        </app-labeled-field>
+
+        <app-labeled-field label="Password" fieldShape="pill" [required]="true" [error]="fieldError('password')">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input
+              matInput
+              [type]="hidePassword ? 'password' : 'text'"
+              formControlName="password"
+              placeholder="Min. 8 characters"
+            />
+            <button
+              mat-icon-button
+              matSuffix
+              type="button"
+              (click)="hidePassword = !hidePassword"
+              [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'"
+            >
+              <mat-icon>{{ hidePassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+            </button>
+          </mat-form-field>
+        </app-labeled-field>
+
+        <app-labeled-field label="Confirm Password" fieldShape="pill" [required]="true" [error]="confirmPasswordError">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput type="password" formControlName="confirmPassword" placeholder="Re-enter password" />
+          </mat-form-field>
+        </app-labeled-field>
+
+        <app-labeled-field label="City" [required]="true" [error]="fieldError('city')">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <input matInput formControlName="city" placeholder="Bengaluru" />
+          </mat-form-field>
+        </app-labeled-field>
+      </div>
+
+      <div class="region-block">
+        <app-labeled-field label="Region" fieldShape="pill" [optional]="true">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-select formControlName="region">
+              @for (region of regions; track region) {
+                <mat-option [value]="region">{{ region }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </app-labeled-field>
+
+        <div class="region-chips">
+          @for (region of regions; track region) {
+            <button
+              type="button"
+              class="region-chip"
+              [class.active]="form.controls.region.value === region"
+              (click)="selectRegion(region)"
+            >
+              {{ region }}
+            </button>
+          }
+        </div>
+      </div>
+
+      <button mat-flat-button color="primary" class="submit-btn" type="submit" [disabled]="loading">
+        {{ loading ? 'Creating...' : 'Create Account' }}
+      </button>
+
+      <p class="footer-text">
+        Already have an account?
+        <a routerLink="/login" class="link">Sign In →</a>
+      </p>
+    </form>
+  </div>
+</app-auth-layout>

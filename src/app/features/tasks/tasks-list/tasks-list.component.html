@@ -1,0 +1,118 @@
+<section class="tasks-page page-container">
+  <div class="tasks-page__meta"><span>Admin · Tasks List · Desktop</span></div>
+
+  <header class="page-header">
+    <div>
+      <h1>Tasks</h1>
+      <p>Manage training tasks and assign to users</p>
+    </div>
+    <a mat-flat-button color="primary" class="create-btn" routerLink="/admin/tasks/new">
+      <mat-icon>add</mat-icon>
+      Create Task
+    </a>
+  </header>
+
+  @if (showSuccess()) {
+    <div class="success-alert">
+      <div>
+        <strong>Success</strong>
+        <p>{{ successMessage() }}</p>
+      </div>
+      <button mat-icon-button type="button" (click)="dismissSuccess()" aria-label="Dismiss">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  }
+
+  <div class="toolbar app-card">
+    <app-search-filter [formControl]="searchControl" placeholder="Search tasks..." />
+    <div class="filter-group">
+      <button mat-stroked-button type="button" [class.active]="statusFilter() === 'all'" (click)="setStatusFilter('all')">All</button>
+      <button mat-stroked-button type="button" [class.active]="statusFilter() === 'active'" (click)="setStatusFilter('active')">Active</button>
+      <button mat-stroked-button type="button" [class.active]="statusFilter() === 'inactive'" (click)="setStatusFilter('inactive')">Inactive</button>
+    </div>
+  </div>
+
+  @if (vm$ | async; as vm) {
+    @if (vm.loading) {
+      <div class="loading-wrap"><mat-spinner diameter="40" /></div>
+    } @else if (vm.error) {
+      <p class="empty-state">Unable to load tasks.</p>
+    } @else {
+      <div class="table-card app-card">
+        <table mat-table [dataSource]="displayItems()" class="tasks-table">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('id')">ID {{ sortMark('id') }}</button>
+            </th>
+            <td mat-cell *matCellDef="let task">{{ task.id }}</td>
+          </ng-container>
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('name')">Task Name {{ sortMark('name') }}</button>
+            </th>
+            <td mat-cell *matCellDef="let task" class="name-cell">{{ task.name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>Description</th>
+            <td mat-cell *matCellDef="let task" class="desc-cell">{{ task.description }}</td>
+          </ng-container>
+          <ng-container matColumnDef="requiredTags">
+            <th mat-header-cell *matHeaderCellDef>Required Tags</th>
+            <td mat-cell *matCellDef="let task">
+              @for (tag of task.requiredTags; track tag) {
+                <app-tag-chip [label]="tag" />
+              }
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="steps">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('targetSteps')">Steps {{ sortMark('targetSteps') }}</button>
+            </th>
+            <td mat-cell *matCellDef="let task">{{ task.targetSteps }}</td>
+          </ng-container>
+          <ng-container matColumnDef="points">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('points')">Points {{ sortMark('points') }}</button>
+            </th>
+            <td mat-cell *matCellDef="let task">{{ getPoints(task) }}</td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let task"><app-status-badge [active]="task.active" /></td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let task">
+              <div class="actions">
+                <a mat-stroked-button class="icon-btn edit" [routerLink]="['/admin/tasks', task.id, 'edit']" aria-label="Edit">
+                  <mat-icon>edit</mat-icon>
+                </a>
+                <button mat-stroked-button type="button" class="icon-btn delete" (click)="deleteTask(task.id)" aria-label="Delete">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+
+        @if (displayItems().length === 0) {
+          <p class="empty-state">No tasks found.</p>
+        }
+
+        <div class="table-footer">
+          <span>{{ footerLabel() }}</span>
+          @if (hasMore()) {
+            <div appInfiniteScrollAnchor (scrolled)="loadMore()" class="scroll-sentinel">
+              @if (loadingMore()) {
+                <mat-spinner diameter="28" />
+              }
+            </div>
+          }
+        </div>
+      </div>
+    }
+  }
+</section>

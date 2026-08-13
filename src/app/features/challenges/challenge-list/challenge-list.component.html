@@ -1,0 +1,236 @@
+<section class="page-container page-shell challenges-page">
+  <header class="page-header">
+    <div>
+      <h1>Challenges</h1>
+      <p>
+        {{
+          isAdmin()
+            ? 'Create and manage fitness challenges for participants'
+            : 'Browse and join active fitness challenges'
+        }}
+      </p>
+    </div>
+    @if (isAdmin()) {
+      <a mat-flat-button color="primary" routerLink="/challenges/new">+ Create Challenge</a>
+    }
+  </header>
+
+  @if (vm$ | async; as vm) {
+    @if (!vm.loading && !vm.error) {
+      <div class="stats-bar app-card">
+        @if (isAdmin()) {
+          <div><strong>{{ vm.data.totalElements }}</strong><span>Total</span></div>
+          <div>
+            <strong>{{ summary(vm.data).activeChallenges }}</strong><span>Active</span>
+          </div>
+          <div>
+            <strong>{{ vm.data.totalElements - summary(vm.data).activeChallenges }}</strong
+            ><span>Closed</span>
+          </div>
+        } @else {
+          <div>
+            <strong>{{ summary(vm.data).activeChallenges }}</strong><span>Active Challenges</span>
+          </div>
+          <div><strong>{{ summary(vm.data).joined }}</strong><span>Joined</span></div>
+          <div><strong>{{ summary(vm.data).completed }}</strong><span>Completed</span></div>
+        }
+      </div>
+    }
+
+    <div class="toolbar app-card">
+      <app-search-filter [formControl]="searchControl" placeholder="Search challenges..." />
+      <div class="filter-group">
+        <button
+          mat-stroked-button
+          type="button"
+          [class.active]="statusFilter() === 'all'"
+          (click)="setStatusFilter('all')"
+        >
+          All
+        </button>
+        <button
+          mat-stroked-button
+          type="button"
+          [class.active]="statusFilter() === 'active'"
+          (click)="setStatusFilter('active')"
+        >
+          Active
+        </button>
+        @if (isAdmin()) {
+          <button
+            mat-stroked-button
+            type="button"
+            [class.active]="statusFilter() === 'closed'"
+            (click)="setStatusFilter('closed')"
+          >
+            Closed
+          </button>
+        } @else {
+          <button
+            mat-stroked-button
+            type="button"
+            [class.active]="statusFilter() === 'joined'"
+            (click)="setStatusFilter('joined')"
+          >
+            Joined
+          </button>
+        }
+      </div>
+      <div class="scope-filters">
+        @for (scope of scopeOptions; track scope) {
+          <button
+            type="button"
+            class="scope-pill"
+            [class]="scope.toLowerCase()"
+            [class.active]="scopeFilter() === scope"
+            (click)="setScopeFilter(scope)"
+          >
+            {{ scope }}
+          </button>
+        }
+      </div>
+      @if (isAdmin()) {
+        <span class="count-label">{{ vm.data.totalElements }} challenges</span>
+      }
+    </div>
+
+    @if (vm.loading) {
+      <div class="loading-wrap"><mat-spinner diameter="40" /></div>
+    } @else if (vm.error) {
+      <p class="error-state">
+        Unable to load challenges. Ensure <code>npm run mock-api</code> is running, then sign in again.
+      </p>
+    } @else if (isAdmin()) {
+      <div class="table-card app-card">
+        <table mat-table [dataSource]="displayItems()" class="data-table">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('id')">ID {{ sortMark('id') }}</button>
+            </th>
+            <td mat-cell *matCellDef="let c">{{ c.id }}</td>
+          </ng-container>
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('name')">Name {{ sortMark('name') }}</button>
+            </th>
+            <td mat-cell *matCellDef="let c">{{ c.name }}</td>
+          </ng-container>
+          <ng-container matColumnDef="description">
+            <th mat-header-cell *matHeaderCellDef>Description</th>
+            <td mat-cell *matCellDef="let c" class="desc-cell">{{ c.description }}</td>
+          </ng-container>
+          <ng-container matColumnDef="scope">
+            <th mat-header-cell *matHeaderCellDef>Scope</th>
+            <td mat-cell *matCellDef="let c">
+              <app-feature-tag-badge [label]="c.scope" [variant]="c.scope" />
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>Status</th>
+            <td mat-cell *matCellDef="let c">
+              <app-feature-tag-badge
+                [label]="c.status"
+                [variant]="c.status === 'ACTIVE' ? 'status-active' : 'status-closed'"
+              />
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="task">
+            <th mat-header-cell *matHeaderCellDef>Task</th>
+            <td mat-cell *matCellDef="let c">#{{ c.taskId }}</td>
+          </ng-container>
+          <ng-container matColumnDef="region">
+            <th mat-header-cell *matHeaderCellDef>Region</th>
+            <td mat-cell *matCellDef="let c">{{ c.region || '—' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="endAt">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('endAt')">End Date {{ sortMark('endAt') }}</button>
+            </th>
+            <td mat-cell *matCellDef="let c">{{ c.endAt | date: 'dd MMM y' }}</td>
+          </ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let c" class="actions-cell">
+              <a mat-icon-button class="edit-btn" [routerLink]="['/challenges', c.id, 'edit']" aria-label="Edit">
+                <mat-icon>edit</mat-icon>
+              </a>
+              <button
+                mat-icon-button
+                type="button"
+                class="delete-btn"
+                (click)="deleteChallenge(c.id)"
+                aria-label="Delete"
+              >
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="adminColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: adminColumns"></tr>
+        </table>
+        <footer class="table-footer">
+          <span>{{ pageRange() }}</span>
+          @if (hasMore()) {
+            <div appInfiniteScrollAnchor (scrolled)="loadMore()" class="scroll-sentinel">
+              @if (loadingMore()) {
+                <mat-spinner diameter="28" />
+              }
+            </div>
+          }
+        </footer>
+      </div>
+    } @else if (displayItems().length === 0) {
+      <p class="empty-state">No challenges found.</p>
+    } @else {
+      <div class="challenge-grid">
+        @for (c of displayItems(); track c.id) {
+          <article class="challenge-card app-card" [class]="scopeBorderClass(c.scope)">
+            <div class="challenge-card__head">
+              <h3>{{ c.name }}</h3>
+              <app-feature-tag-badge
+                [label]="c.status"
+                [variant]="c.status === 'ACTIVE' ? 'status-active' : 'status-closed'"
+              />
+            </div>
+            <div class="challenge-card__tags">
+              <app-feature-tag-badge [label]="c.scope" [variant]="c.scope" />
+              @if (c.region) {
+                <span class="region-tag">{{ c.region }}</span>
+              }
+            </div>
+            <p class="challenge-card__desc">{{ c.description }}</p>
+            <p class="challenge-card__meta">{{ taskLine(c) }}</p>
+            <div class="challenge-card__foot">
+              @if (c.status === 'ACTIVE') {
+                <span class="expiry-pill">{{ c.endAt | expiryCountdown }}</span>
+                @if (c.joined) {
+                  <span class="joined-pill">Joined</span>
+                } @else {
+                  <button
+                    mat-flat-button
+                    color="primary"
+                    type="button"
+                    (click)="joinChallenge(c.id)"
+                    [disabled]="c.compatible === false"
+                  >
+                    Join
+                  </button>
+                }
+              } @else {
+                <span class="closed-pill">Closed</span>
+                <button mat-stroked-button type="button" disabled>Closed</button>
+              }
+            </div>
+          </article>
+        }
+      </div>
+      @if (hasMore()) {
+        <div appInfiniteScrollAnchor (scrolled)="loadMore()" class="scroll-sentinel">
+          @if (loadingMore()) {
+            <mat-spinner diameter="28" />
+          }
+        </div>
+      }
+    }
+  }
+</section>

@@ -1,0 +1,21 @@
+<section class="page-container">
+  <mat-card class="app-card health-card">
+    <mat-card-header>
+      <mat-card-title>Backend Health</mat-card-title>
+      <mat-card-subtitle>Checks mock backend availability</mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+      <p>Service status:</p>
+      <mat-chip-set>
+        <mat-chip [color]="status === 'UP' ? 'primary' : 'warn'" selected>
+          {{ status }}
+        </mat-chip>
+      </mat-chip-set>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-flat-button color="primary" type="button" (click)="reload()" [disabled]="loading">
+        {{ loading ? 'Checking...' : 'Refresh' }}
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</section>

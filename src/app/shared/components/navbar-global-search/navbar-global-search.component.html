@@ -1,0 +1,65 @@
+<div
+  #searchRoot
+  class="global-search"
+  (focusout)="onFocusOut($event)"
+  (keydown)="onEscape($event)"
+>
+  <mat-icon class="search-icon" aria-hidden="true">search</mat-icon>
+  <input
+    type="search"
+    class="search-input"
+    [formControl]="query"
+    placeholder="Search tasks & challenges..."
+    title="Search tasks and challenges"
+    aria-label="Search tasks and challenges"
+    aria-controls="global-search-results"
+    [attr.aria-expanded]="showPanel()"
+    aria-autocomplete="list"
+    (focus)="onFocus()"
+  />
+  @if (query.value) {
+    <button type="button" class="clear-btn" aria-label="Clear search" (click)="clearSearch()">
+      <mat-icon aria-hidden="true">close</mat-icon>
+    </button>
+  }
+
+  @if (showPanel()) {
+    <div
+      id="global-search-results"
+      class="results-panel app-card"
+      role="listbox"
+      aria-label="Search results"
+      (mousedown)="$event.preventDefault()"
+    >
+      @if (loading()) {
+        <div class="panel-status">
+          <mat-spinner diameter="22" />
+          <span>Searching tasks and challenges...</span>
+        </div>
+      } @else if (error()) {
+        <p class="hint hint--error">Search failed. Check that the API is running.</p>
+      } @else if (results().length === 0) {
+        <p class="hint">No matches for "{{ query.value }}"</p>
+      } @else {
+        <p class="results-count">{{ results().length }} result(s)</p>
+        @for (item of results(); track trackResult($index, item)) {
+          <button
+            type="button"
+            class="result-row"
+            role="option"
+            (click)="selectResult(item)"
+          >
+            <mat-icon class="result-icon" aria-hidden="true">
+              {{ item.type === 'task' ? 'task_alt' : 'emoji_events' }}
+            </mat-icon>
+            <span class="result-copy">
+              <span class="result-name">{{ item.name }}</span>
+              <span class="result-meta">{{ item.subtitle }}</span>
+            </span>
+            <span class="result-type">{{ item.type === 'task' ? 'Task' : 'Challenge' }}</span>
+          </button>
+        }
+      }
+    </div>
+  }
+</div>

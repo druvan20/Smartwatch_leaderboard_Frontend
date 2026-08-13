@@ -1,0 +1,48 @@
+/* Design tokens — applied on <html> by ThemeService */
+html.theme-light {
+  --sw-primary: #2563eb;
+  --sw-primary-hover: #1d4ed8;
+  --sw-primary-light: #dbeafe;
+  --sw-sidebar: #1e3a8a;
+  --sw-sidebar-accent: #3b82f6;
+  --sw-bg: #eef2f8;
+  --sw-surface: #ffffff;
+  --sw-surface-muted: #f8fafc;
+  --sw-text: #0f172a;
+  --sw-text-muted: #64748b;
+  --sw-border: #e2e8f0;
+  --sw-input-bg: #ffffff;
+  --sw-success: #16a34a;
+  --sw-success-bg: #ecfdf3;
+  --sw-success-border: #86efac;
+  --sw-danger: #dc2626;
+  --sw-inactive: #94a3b8;
+  --sw-inactive-bg: #e2e8f0;
+  --sw-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --sw-radius: 10px;
+  --sw-radius-lg: 14px;
+}
+
+html.theme-dark {
+  --sw-primary: #3b82f6;
+  --sw-primary-hover: #2563eb;
+  --sw-primary-light: #1e3a8a;
+  --sw-sidebar: #0f172a;
+  --sw-sidebar-accent: #2563eb;
+  --sw-bg: #0b1220;
+  --sw-surface: #111827;
+  --sw-surface-muted: #1f2937;
+  --sw-text: #f8fafc;
+  --sw-text-muted: #94a3b8;
+  --sw-border: #334155;
+  --sw-input-bg: #0f172a;
+  --sw-success: #22c55e;
+  --sw-success-bg: #052e16;
+  --sw-success-border: #166534;
+  --sw-danger: #f87171;
+  --sw-inactive: #cbd5e1;
+  --sw-inactive-bg: #475569;
+  --sw-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  --sw-radius: 10px;
+  --sw-radius-lg: 14px;
+}

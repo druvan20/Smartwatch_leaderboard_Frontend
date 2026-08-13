@@ -1,0 +1,157 @@
+<section class="profile-page page-shell">
+  <header class="page-header">
+    <div>
+      @if (isAdminView()) {
+        <button mat-button type="button" class="back-link" (click)="backToUsers()">
+          <mat-icon aria-hidden="true">arrow_back</mat-icon>
+          Back to Users
+        </button>
+      }
+      <h1>{{ pageTitle() }}</h1>
+      <p class="meta">GET /user/{{ profileUserId() }} · UserProgressResponse</p>
+    </div>
+    @if (!isEditing() && progress()) {
+      <button mat-stroked-button type="button" (click)="startEdit()">
+        <mat-icon aria-hidden="true">edit</mat-icon>
+        Edit Profile
+      </button>
+    }
+  </header>
+
+  @if (loading()) {
+    <div class="loading-wrap"><mat-spinner diameter="40" /></div>
+  } @else if (error()) {
+    <p class="error-state">Unable to load profile. Please try again.</p>
+  } @else if (progress(); as p) {
+    <div class="profile-grid">
+      <aside class="summary-card app-card">
+        <div class="avatar">{{ initials(p.fullName) }}</div>
+        <h2>{{ p.fullName }}</h2>
+        <p class="email">{{ p.email }}</p>
+        <span class="region-pill">{{ p.region }}</span>
+        <ul class="stat-list">
+          <li><span>Total Points</span><strong class="pts">{{ p.totalPoints | number }}</strong></li>
+          <li><span>Global Rank</span><strong class="rank">#{{ p.globalRank }}</strong></li>
+          <li><span>Activities Logged</span><strong class="act">{{ p.activitiesLogged ?? p.activities.length }}</strong></li>
+          <li><span>Badges Earned</span><strong class="badges">{{ p.earnedBadges?.length ?? p.rewards.length }}</strong></li>
+        </ul>
+      </aside>
+
+      <div class="main-col">
+        @if (p.milestone && !isEditing()) {
+          <app-milestone-progress [milestone]="p.milestone" [totalPoints]="p.totalPoints" />
+        }
+
+        <section class="info-card app-card">
+          <h3>Profile Information</h3>
+          @if (isEditing()) {
+            <form class="edit-form" [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate>
+              <app-labeled-field
+                label="Full Name"
+                inputId="profile-fullName"
+                [required]="true"
+                [error]="fieldError('fullName', 'Full name is required (min 2 characters).')"
+              >
+                <input
+                  id="profile-fullName"
+                  type="text"
+                  formControlName="fullName"
+                  placeholder="Jane Wilson"
+                  title="Full Name"
+                  aria-labelledby="profile-fullName-label"
+                />
+              </app-labeled-field>
+              <app-labeled-field label="Email" inputId="profile-email">
+                <input
+                  id="profile-email"
+                  type="email"
+                  [value]="p.email"
+                  disabled
+                  placeholder="jane@example.com"
+                  title="Email"
+                  aria-labelledby="profile-email-label"
+                />
+              </app-labeled-field>
+              <app-labeled-field
+                label="Phone"
+                inputId="profile-phone"
+                [required]="true"
+                [error]="fieldError('phone', 'Phone is required (min 6 characters).')"
+              >
+                <input
+                  id="profile-phone"
+                  type="tel"
+                  formControlName="phone"
+                  placeholder="+91 690-933-8847"
+                  title="Phone"
+                  aria-labelledby="profile-phone-label"
+                />
+              </app-labeled-field>
+              <app-labeled-field
+                label="City"
+                inputId="profile-city"
+                [required]="true"
+                [error]="fieldError('city', 'City is required (min 2 characters).')"
+              >
+                <input
+                  id="profile-city"
+                  type="text"
+                  formControlName="city"
+                  placeholder="Bengaluru"
+                  title="City"
+                  aria-labelledby="profile-city-label"
+                />
+              </app-labeled-field>
+              <app-labeled-field
+                label="Region"
+                inputId="profile-region"
+                [required]="true"
+                [error]="fieldError('region', 'Region is required.')"
+              >
+                <select
+                  id="profile-region"
+                  formControlName="region"
+                  title="Region"
+                  aria-labelledby="profile-region-label"
+                >
+                  @for (r of regions; track r) {
+                    <option [value]="r">{{ r }}</option>
+                  }
+                </select>
+              </app-labeled-field>
+              <div class="form-actions">
+                <button mat-stroked-button type="button" (click)="cancelEdit()" [disabled]="saving()">Cancel</button>
+                <button mat-flat-button color="primary" type="submit" [disabled]="saving()">
+                  @if (saving()) {
+                    <mat-spinner diameter="18" />
+                  } @else {
+                    Save Changes
+                  }
+                </button>
+              </div>
+            </form>
+          } @else {
+            <div class="info-grid">
+              <div><span>Full Name</span><strong>{{ p.fullName }}</strong></div>
+              <div><span>Email</span><strong>{{ p.email }}</strong></div>
+              <div><span>Phone</span><strong>{{ p.phone }}</strong></div>
+              <div><span>City</span><strong>{{ p.city }}</strong></div>
+              <div><span>Region</span><strong>{{ p.region }}</strong></div>
+            </div>
+          }
+        </section>
+
+        @if (!isEditing()) {
+          <section class="rewards-card app-card">
+            <app-badge-gallery [earned]="p.earnedBadges ?? []" [locked]="p.lockedBadges ?? []" />
+          </section>
+
+          <section class="history-card app-card">
+            <h3>Activity history</h3>
+            <app-recent-activity-list [activities]="p.activities" />
+          </section>
+        }
+      </div>
+    </div>
+  }
+</section>

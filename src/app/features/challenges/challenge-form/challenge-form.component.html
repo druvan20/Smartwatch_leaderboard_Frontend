@@ -1,0 +1,123 @@
+<section class="page-container challenge-form-page">
+  <p class="breadcrumb">Challenges / {{ isEdit ? 'Edit Challenge' : 'Create Challenge' }}</p>
+  <h1 class="page-title">{{ pageTitle }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form-card app-card" novalidate>
+    <div class="form-grid">
+      <app-labeled-field label="Challenge Name" inputId="challenge-name" [required]="true">
+        <input
+          id="challenge-name"
+          class="sw-input"
+          type="text"
+          formControlName="name"
+          placeholder="e.g. Morning Sprint Challenge"
+        />
+      </app-labeled-field>
+
+      <app-labeled-field label="Linked Task" inputId="challenge-task" [required]="true">
+        <select
+          id="challenge-task"
+          class="sw-input"
+          formControlName="taskId"
+          title="Linked Task"
+          aria-labelledby="challenge-task-label"
+        >
+          @for (task of tasks(); track task.id) {
+            <option [value]="task.id">{{ task.name }} (ID: {{ task.id }})</option>
+          }
+        </select>
+      </app-labeled-field>
+    </div>
+
+    <div class="scope-field">
+      <label class="field-label">Scope <span class="req">*</span></label>
+      <div class="scope-options">
+        @for (scope of scopes; track scope) {
+          <button
+            type="button"
+            class="scope-btn"
+            [class.global]="scope === 'GLOBAL'"
+            [class.regional]="scope === 'REGIONAL'"
+            [class.friendly]="scope === 'FRIENDLY'"
+            [class.selected]="form.controls.scope.value === scope"
+            (click)="setScope(scope)"
+          >
+            {{ scope }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <app-labeled-field
+      label="Region"
+      inputId="challenge-region"
+      hint="(required for REGIONAL scope)"
+    >
+      <input
+        id="challenge-region"
+        class="sw-input"
+        type="text"
+        formControlName="region"
+        placeholder="e.g. APAC, EMEA, AMER"
+      />
+    </app-labeled-field>
+
+    <app-labeled-field label="Description" inputId="challenge-description">
+      <textarea
+        id="challenge-description"
+        class="sw-input sw-textarea"
+        rows="3"
+        formControlName="description"
+        placeholder="Brief description of the challenge..."
+      ></textarea>
+    </app-labeled-field>
+
+    <div class="form-grid">
+      <app-labeled-field label="Start Date & Time" inputId="challenge-start" [required]="true">
+        <input
+          id="challenge-start"
+          class="sw-input"
+          type="datetime-local"
+          formControlName="startAt"
+          title="Start Date & Time"
+          placeholder="Start date and time"
+        />
+      </app-labeled-field>
+      <app-labeled-field label="End Date & Time" inputId="challenge-end" [required]="true">
+        <input
+          id="challenge-end"
+          class="sw-input"
+          type="datetime-local"
+          formControlName="endAt"
+          title="End Date & Time"
+          placeholder="End date and time"
+        />
+      </app-labeled-field>
+    </div>
+
+    <div class="form-note app-card">
+      <strong>Note:</strong>
+      <ul>
+        <li>End Date must be after Start Date.</li>
+        <li>Scope REGIONAL requires a Region value.</li>
+        <li>Task must have status Active.</li>
+        <li>Only tasks compatible with at least one registered device will appear in the dropdown.</li>
+      </ul>
+    </div>
+
+    <app-feature-tag-selector formControlName="requiredTags" label="Required Sensor Tags" />
+
+    <div class="form-actions">
+      @if (isEdit) {
+        <button type="button" class="btn-delete" (click)="deleteChallenge()" [disabled]="loading">
+          <mat-icon aria-hidden="true">delete_outline</mat-icon>
+          Delete Challenge
+        </button>
+      }
+      <a class="btn-cancel" routerLink="/challenges">Cancel</a>
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        {{ isEdit ? 'Save Changes' : 'Create Challenge' }}
+      </button>
+    </div>
+  </form>
+</section>

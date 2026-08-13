@@ -1,0 +1,64 @@
+<section class="activity-page page-shell">
+  <header class="page-header">
+    <div>
+      <h1>My Activity</h1>
+      <p class="meta">Track daily steps, streaks, and sensor history</p>
+    </div>
+    <a mat-flat-button color="primary" routerLink="/activity/log" class="log-btn">
+      + Log Today's Activity
+    </a>
+  </header>
+
+  @if (loading()) {
+    <p class="state">Loading activity…</p>
+  } @else if (error()) {
+    <p class="state error">{{ error() }}</p>
+  } @else if (progress(); as p) {
+    <div class="summary-bar app-card">
+      <app-stat-card [value]="p.totalPoints.toLocaleString()" label="Total Points" accent="blue" [compact]="true" />
+      <app-stat-card [value]="p.todaySteps.toLocaleString()" label="Today's Steps" accent="green" [compact]="true" />
+      <app-stat-card [value]="p.sevenDayAvg.toLocaleString()" label="7-Day Avg" accent="orange" [compact]="true" />
+      <app-stat-card [value]="p.currentStreak + ' days'" label="Current Streak" accent="purple" [compact]="true" />
+    </div>
+
+    <section class="chart-card app-card">
+      <h2>Last 7 Days — Step Activity</h2>
+      <div class="chart" role="img" aria-label="Step activity chart">
+        <div class="chart-plot">
+          <div class="goal-line" aria-hidden="true" [style.bottom.px]="goalLineBottomPx()">
+            <span>10k goal</span>
+          </div>
+          @for (bar of chartBars(); track bar.activityDate ?? bar.id) {
+            <div class="bar-col" [class.today]="bar.today">
+              @if (bar.today) {
+                <span class="today-label">Today</span>
+              }
+              <div class="bar-track">
+                <div
+                  class="bar"
+                  [class.high]="bar.tone === 'high'"
+                  [class.mid]="bar.tone === 'mid'"
+                  [class.low]="bar.tone === 'low'"
+                  [class.empty]="bar.tone === 'empty'"
+                  [style.height.px]="barHeightPx(bar.steps)"
+                ></div>
+              </div>
+              <span class="bar-label">{{ bar.label }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="legend">
+        <span class="high">≥10k steps</span>
+        <span class="mid">6k–10k</span>
+        <span class="low">&lt;6k</span>
+        <span class="goal">10k goal</span>
+      </div>
+    </section>
+
+    <section class="history">
+      <h2>Activity History</h2>
+      <app-recent-activity-list [activities]="p.activities" [compact]="false" />
+    </section>
+  }
+</section>

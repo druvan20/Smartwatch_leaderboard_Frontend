@@ -1,0 +1,100 @@
+<section class="telemetry-page page-shell">
+  <p class="breadcrumb"><a routerLink="/activity">My Activity</a> / Log Activity</p>
+  <h1 class="page-title">Log Today's Activity</h1>
+
+  @if (submitError()) {
+    <div class="banner-error" role="alert">{{ submitError() }}</div>
+  }
+
+  <div class="layout">
+    <form class="form-card app-card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <label id="activityDate-label" class="field-label" for="activityDate">Activity Date</label>
+      <input
+        id="activityDate"
+        class="sw-input"
+        type="date"
+        formControlName="activityDate"
+        aria-labelledby="activityDate-label"
+        title="Activity Date"
+        placeholder="Activity date"
+      />
+      <app-form-error-display [control]="form.controls.activityDate" label="Activity date" />
+
+      <label id="stepCountValue-label" class="field-label" for="stepCountValue">
+        Step Count <span class="hint">(minimum 1)</span>
+      </label>
+      <div class="stepper-input">
+        <button type="button" class="step-btn" (click)="adjustSteps(-100)" aria-label="Decrease steps">−</button>
+        <input
+          id="stepCountValue"
+          class="sw-input step-field"
+          type="number"
+          formControlName="stepCountValue"
+          appStepCountValidator
+          aria-labelledby="stepCountValue-label"
+          title="Step count"
+          placeholder="Step count"
+        />
+        <button type="button" class="step-btn" (click)="adjustSteps(100)" aria-label="Increase steps">+</button>
+      </div>
+      <app-form-error-display [control]="form.controls.stepCountValue" label="Step count" />
+
+      <p class="progress-label">
+        Progress toward 10,000 step goal: {{ goalProgress() }}%
+      </p>
+      <div class="goal-bar" aria-hidden="true">
+        <span [style.width.%]="goalProgress()"></span>
+      </div>
+
+      <h2 class="section-title">Sensor Readings <span class="hint">(optional)</span></h2>
+      <div class="sensor-grid">
+        @for (field of sensorFields; track field.key) {
+          <label class="sensor-field">
+            <span class="sensor-field__name">{{ field.label }}</span>
+            <div class="sensor-input-wrap">
+              <input
+                class="sw-input"
+                type="number"
+                [attr.name]="field.formKey"
+                [title]="field.label"
+                [placeholder]="field.label"
+                [formControl]="sensorControl(field.formKey)"
+              />
+              <span class="tag" aria-hidden="true">{{ field.key }}</span>
+            </div>
+            <span class="unit">{{ field.unit }}</span>
+          </label>
+        }
+      </div>
+
+      <div class="actions">
+        <a mat-stroked-button routerLink="/activity">Cancel</a>
+        <button mat-flat-button color="primary" type="submit" [disabled]="submitting()">
+          {{ submitting() ? 'Submitting…' : 'Submit Activity' }}
+        </button>
+      </div>
+    </form>
+
+    <aside class="preview-card app-card">
+      <h2>Submission Preview</h2>
+      <dl>
+        <dt>Activity Date</dt>
+        <dd class="accent">{{ form.controls.activityDate.value }}</dd>
+        <dt>Step Count</dt>
+        <dd class="success">{{ (form.controls.stepCountValue.value ?? 0) | number }} steps</dd>
+        <dt>Goal Progress</dt>
+        <dd class="warn">{{ goalProgress() }}% of 10k</dd>
+      </dl>
+      <div class="goal-bar preview" aria-hidden="true">
+        <span [style.width.%]="goalProgress()"></span>
+      </div>
+      <p class="sub">{{ (form.controls.stepCountValue.value ?? 0) | number }} / 10,000 steps today</p>
+      <p class="device">Device: {{ deviceName() }}</p>
+      <div class="tags">
+        @for (tag of activeTags(); track tag) {
+          <span class="pill">{{ tag }}</span>
+        }
+      </div>
+    </aside>
+  </div>
+</section>

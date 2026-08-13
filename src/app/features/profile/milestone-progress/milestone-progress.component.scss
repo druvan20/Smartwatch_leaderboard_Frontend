@@ -1,0 +1,56 @@
+.milestone-card {
+  padding: 1rem 1.25rem;
+}
+
+.milestone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+
+  h3 {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--sw-text-muted);
+    font-weight: 600;
+  }
+
+  .tier {
+    margin: 0.2rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--sw-primary);
+  }
+}
+
+.next-tier {
+  font-size: 0.8rem;
+  color: var(--sw-text-muted);
+
+  &.champion {
+    color: #d97706;
+    font-weight: 600;
+  }
+}
+
+.progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sw-primary) 12%, var(--sw-surface-elevated, #e5e7eb));
+  overflow: hidden;
+}
+
+.progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--sw-primary), color-mix(in srgb, var(--sw-primary) 60%, #22c55e));
+  transition: width 0.6s ease;
+}
+
+.progress-meta {
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: var(--sw-text-muted);
+}

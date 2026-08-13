@@ -1,0 +1,129 @@
+<section class="admin-users-page page-shell">
+  <header class="page-header">
+    <div>
+      <h1>Users</h1>
+      <p class="meta">All registered users · UserProgressResponse merged</p>
+    </div>
+  </header>
+
+  @if (vm$ | async; as vm) {
+    <div class="toolbar app-card">
+      <app-search-filter [formControl]="searchControl" placeholder="Search users..." />
+      <div class="region-filters">
+        @for (region of regions; track region) {
+          <button
+            mat-stroked-button
+            type="button"
+            [class.active]="regionFilter() === region"
+            (click)="setRegionFilter(region)"
+          >
+            {{ region || 'All' }}
+          </button>
+        }
+      </div>
+      <span class="count">{{ vm.data.totalElements }} users</span>
+    </div>
+
+    @if (vm.loading) {
+      <div class="loading-wrap"><mat-spinner diameter="40" /></div>
+    } @else if (vm.error) {
+      <p class="error-state">Unable to load users.</p>
+    } @else {
+      <div class="table-wrap app-card">
+        <table mat-table [dataSource]="vm.data.content" class="users-table">
+          <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef>ID</th>
+            <td mat-cell *matCellDef="let row">
+              <span class="id-cell">
+                <span class="avatar" [class]="avatarTone(row.id)">{{ initials(row.fullName) }}</span>
+                {{ row.id }}
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('fullName')">
+                Name {{ sortMark('fullName') }}
+              </button>
+            </th>
+            <td mat-cell *matCellDef="let row"><strong>{{ row.fullName }}</strong></td>
+          </ng-container>
+
+          <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef>Email</th>
+            <td mat-cell *matCellDef="let row" class="muted">{{ row.email }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="region">
+            <th mat-header-cell *matHeaderCellDef>Region</th>
+            <td mat-cell *matCellDef="let row"><span class="region-pill">{{ row.region }}</span></td>
+          </ng-container>
+
+          <ng-container matColumnDef="points">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('totalPoints')">
+                Points {{ sortMark('totalPoints') }}
+              </button>
+            </th>
+            <td mat-cell *matCellDef="let row" class="points">{{ row.totalPoints | number }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="rank">
+            <th mat-header-cell *matHeaderCellDef>
+              <button type="button" class="sort-btn" (click)="toggleSort('globalRank')">
+                Rank {{ sortMark('globalRank') }}
+              </button>
+            </th>
+            <td mat-cell *matCellDef="let row">
+              @if (row.globalRank <= 3) {
+                <app-rank-badge [rank]="row.globalRank" />
+              } @else {
+                #{{ row.globalRank }}
+              }
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="badges">
+            <th mat-header-cell *matHeaderCellDef>Badges</th>
+            <td mat-cell *matCellDef="let row">
+              <span class="stars">
+                @for (s of starRange(row.badges); track s) {
+                  <mat-icon class="star-icon" aria-hidden="true">star</mat-icon>
+                }
+              </span>
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let row">
+              <button mat-icon-button type="button" aria-label="View user" (click)="viewUser(row.id)">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button mat-icon-button type="button" aria-label="Edit user" (click)="editUser(row.id)">
+                <mat-icon>edit</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+
+        <div class="table-footer">
+          <span>
+            Showing page {{ vm.data.page + 1 }} of {{ vm.data.totalPages }} ({{ vm.data.totalElements }} users)
+          </span>
+          <mat-paginator
+            [length]="vm.data.totalElements"
+            [pageIndex]="pageIndex()"
+            [pageSize]="pageSize()"
+            [pageSizeOptions]="[5, 10, 20]"
+            (page)="onPageChange($event)"
+          />
+        </div>
+      </div>
+    }
+  }
+</section>

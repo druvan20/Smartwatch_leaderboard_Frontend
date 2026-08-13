@@ -1,0 +1,46 @@
+@if (activities.length === 0) {
+  <p class="empty">No activity logged yet.</p>
+} @else if (compact) {
+  <div class="activity-cards">
+    @for (item of activities; track item.id) {
+      <article class="activity-card app-card">
+        <div class="row-top">
+          <span class="date">{{ item.activityDate }}</span>
+          <span class="badge" [class.met]="item.goalStatus === 'Goal Met'">{{ item.goalStatus }}</span>
+        </div>
+        <p class="steps">{{ item.stepCountValue | number }} steps</p>
+        <p class="points">+{{ item.pointsEst ?? 0 }} pts</p>
+        <div class="mini-bar" [style.width.%]="Math.min(100, (item.stepCountValue / 10000) * 100)"></div>
+      </article>
+    }
+  </div>
+} @else {
+  <div class="table-wrap app-card">
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Steps</th>
+          <th>Goal Status</th>
+          <th>HRM (bpm)</th>
+          <th>SPO2 (%)</th>
+          <th>Points Est.</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (item of activities; track item.id) {
+          <tr>
+            <td class="date">{{ item.activityDate }}</td>
+            <td>{{ item.stepCountValue | number }}</td>
+            <td>
+              <span class="badge" [class.met]="item.goalStatus === 'Goal Met'">{{ item.goalStatus }}</span>
+            </td>
+            <td>{{ item.hrm ?? '—' }}</td>
+            <td>{{ item.spo2 ?? '—' }}</td>
+            <td class="points">+{{ item.pointsEst ?? 0 }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

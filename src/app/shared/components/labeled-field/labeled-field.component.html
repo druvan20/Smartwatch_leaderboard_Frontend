@@ -1,0 +1,27 @@
+<div class="labeled-field" [class.has-error]="!!error">
+  @if (label) {
+    <label
+      class="field-label"
+      [id]="inputId ? inputId + '-label' : null"
+      [attr.for]="inputId || null"
+    >
+      {{ label }}
+      @if (required) {
+        <span class="required">*</span>
+      }
+      @if (optional) {
+        <span class="optional">(optional)</span>
+      }
+    </label>
+  }
+
+  <div class="field-control">
+    <ng-content />
+  </div>
+
+  @if (error) {
+    <p class="field-error">{{ error }}</p>
+  } @else if (hint) {
+    <p class="field-hint">{{ hint }}</p>
+  }
+</div>

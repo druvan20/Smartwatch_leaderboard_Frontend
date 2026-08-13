@@ -1,0 +1,22 @@
+<section class="milestone-card app-card">
+  <div class="milestone-head">
+    <div>
+      <h3>Current milestone</h3>
+      <p class="tier">{{ milestone().tier }}</p>
+    </div>
+    @if (milestone().nextTier) {
+      <span class="next-tier">Next: {{ milestone().nextTier }}</span>
+    } @else {
+      <span class="next-tier champion">Top tier reached</span>
+    }
+  </div>
+  <div class="progress-track" role="progressbar" [attr.aria-valuenow]="milestone().progressPercent" aria-valuemin="0" aria-valuemax="100">
+    <span class="progress-fill" [style.width.%]="milestone().progressPercent"></span>
+  </div>
+  <p class="progress-meta">
+    {{ totalPoints() | number }} pts
+    @if (milestone().nextTier) {
+      · {{ milestone().pointsToNext | number }} pts to {{ milestone().nextTier }}
+    }
+  </p>
+</section>

@@ -1,0 +1,13 @@
+<div class="auth-page">
+  <div class="auth-page__toolbar">
+    <app-theme-toggle />
+  </div>
+
+  <div class="auth-frame">
+    <app-auth-brand-panel [mobileTitle]="mobileTitle" [mobileSubtitle]="mobileSubtitle" />
+
+    <section class="auth-panel">
+      <ng-content />
+    </section>
+  </div>
+</div>

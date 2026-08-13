@@ -1,0 +1,88 @@
+.empty {
+  color: var(--sw-text-muted);
+  margin: 0;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  padding: 0;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+  }
+
+  th,
+  td {
+    padding: 0.75rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--sw-border);
+  }
+
+  th {
+    color: var(--sw-text-muted);
+    font-weight: 600;
+    font-size: 0.8rem;
+  }
+
+  .date {
+    color: var(--sw-primary);
+    font-weight: 500;
+  }
+
+  .points {
+    color: var(--sw-success, #16a34a);
+    font-weight: 600;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid #f59e0b;
+  color: #d97706;
+  font-size: 0.75rem;
+
+  &.met {
+    border-color: #22c55e;
+    color: #16a34a;
+  }
+}
+
+.activity-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.activity-card {
+  padding: 0.85rem 1rem;
+
+  .row-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .steps {
+    margin: 0.35rem 0 0;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .points {
+    margin: 0.15rem 0 0.5rem;
+    color: var(--sw-success, #16a34a);
+    font-size: 0.85rem;
+  }
+
+  .mini-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: var(--sw-primary);
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,92 @@
+@use '../../../shared/styles/step-chart';
+
+.activity-page {
+  padding-bottom: 2rem;
+}
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+
+  .meta {
+    margin: 0.35rem 0 0;
+    font-size: 0.78rem;
+    color: var(--sw-text-muted);
+  }
+}
+
+.summary-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.75rem;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(90deg, var(--sw-primary), color-mix(in srgb, var(--sw-primary) 75%, #1d4ed8));
+
+  app-stat-card {
+    ::ng-deep .stat-card {
+      border-top: none;
+      background: transparent;
+      .stat-value,
+      .stat-label {
+        color: #fff;
+      }
+      .stat-label {
+        opacity: 0.85;
+      }
+    }
+  }
+}
+
+.chart-card {
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+
+  h2 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+  }
+}
+
+.history h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+
+.state {
+  color: var(--sw-text-muted);
+
+  &.error {
+    color: #b91c1c;
+  }
+}
+
+@media (max-width: 768px) {
+  .summary-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .log-btn {
+    width: 100%;
+  }
+
+  app-recent-activity-list {
+    display: block;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header h1 {
+    font-size: 1.35rem;
+  }
+}

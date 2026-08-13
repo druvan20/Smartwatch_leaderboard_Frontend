@@ -1,0 +1,16 @@
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 6px;
+  background: var(--sw-primary-light);
+  color: var(--sw-primary);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-right: 0.25rem;
+}
+
+:host-context(.theme-dark) .tag {
+  background: #1e3a8a;
+  color: #93c5fd;
+}

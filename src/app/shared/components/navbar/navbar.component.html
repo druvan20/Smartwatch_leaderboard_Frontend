@@ -1,0 +1,142 @@
+<header class="navbar">
+  <div class="navbar__inner">
+    <a
+      class="navbar__brand"
+      [routerLink]="role() === 'ROLE_ADMIN' ? '/admin/dashboard' : '/dashboard'"
+      aria-label="Smartwatch LB home"
+    >
+      <app-logo />
+    </a>
+
+    @if (isLoggedIn()) {
+      <nav class="navbar__links" aria-label="Main navigation">
+        @if (role() === 'ROLE_ADMIN') {
+          <a
+            routerLink="/admin/dashboard"
+            routerLinkActive="is-active"
+            (click)="closeMobileMenu()"
+            >Dashboard</a
+          >
+          <a routerLink="/admin/tasks" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Tasks</a
+          >
+          <a routerLink="/challenges" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Challenges</a
+          >
+          <a routerLink="/admin/devices" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Devices</a
+          >
+          <a routerLink="/admin/users" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Users</a
+          >
+          <a routerLink="/leaderboard" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Leaderboard</a
+          >
+        } @else {
+          <a routerLink="/dashboard" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Dashboard</a
+          >
+          <a routerLink="/activity" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Activity</a
+          >
+          <a routerLink="/tasks" routerLinkActive="is-active" (click)="closeMobileMenu()">Tasks</a>
+          <a routerLink="/challenges" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Challenges</a
+          >
+          <a routerLink="/leaderboard" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Leaderboard</a
+          >
+          <a routerLink="/profile" routerLinkActive="is-active" (click)="closeMobileMenu()"
+            >Profile</a
+          >
+        }
+      </nav>
+
+      <app-navbar-global-search class="navbar__search" />
+    }
+
+    <div class="navbar__actions">
+      @if (isLoggedIn()) {
+        <button
+          type="button"
+          class="navbar__menu-btn"
+          [attr.aria-expanded]="mobileMenuOpen()"
+          aria-controls="navbar-mobile-menu"
+          aria-label="Open navigation menu"
+          (click)="toggleMobileMenu()"
+        >
+          <mat-icon aria-hidden="true">{{ mobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
+        </button>
+      }
+
+      <app-theme-toggle class="navbar__theme" />
+
+      @if (isLoggedIn()) {
+        <a
+          class="navbar__avatar"
+          [routerLink]="role() === 'ROLE_ADMIN' ? '/admin/profile' : '/profile'"
+          routerLinkActive="is-active"
+          aria-label="Profile"
+          >{{ userInitial() }}</a
+        >
+        <button mat-stroked-button type="button" class="navbar__logout" (click)="logout()">
+          Logout
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (isLoggedIn() && mobileMenuOpen()) {
+    <button
+      type="button"
+      class="navbar__backdrop"
+      aria-label="Close navigation menu"
+      (click)="closeMobileMenu()"
+    ></button>
+    <nav id="navbar-mobile-menu" class="navbar__drawer" aria-label="Mobile navigation">
+      @if (role() === 'ROLE_ADMIN') {
+        <a
+          routerLink="/admin/dashboard"
+          routerLinkActive="is-active"
+          (click)="closeMobileMenu()"
+          >Dashboard</a
+        >
+        <a routerLink="/admin/tasks" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Tasks</a
+        >
+        <a routerLink="/challenges" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Challenges</a
+        >
+        <a routerLink="/admin/devices" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Devices</a
+        >
+        <a routerLink="/admin/users" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Users</a
+        >
+        <a routerLink="/leaderboard" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Leaderboard</a
+        >
+      } @else {
+        <a routerLink="/dashboard" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Dashboard</a
+        >
+        <a routerLink="/activity" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Activity</a
+        >
+        <a routerLink="/tasks" routerLinkActive="is-active" (click)="closeMobileMenu()">Tasks</a>
+        <a routerLink="/challenges" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Challenges</a
+        >
+        <a routerLink="/leaderboard" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Leaderboard</a
+        >
+        <a routerLink="/profile" routerLinkActive="is-active" (click)="closeMobileMenu()"
+          >Profile</a
+        >
+      }
+      <button mat-stroked-button type="button" class="navbar__drawer-logout" (click)="logout()">
+        Logout
+      </button>
+    </nav>
+  }
+</header>

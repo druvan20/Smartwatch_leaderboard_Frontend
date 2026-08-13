@@ -1,0 +1,7 @@
+<article class="stat-card app-card" [class.compact]="compact" [attr.data-accent]="accent">
+  <p class="stat-value">{{ value }}</p>
+  <p class="stat-label">{{ label }}</p>
+  @if (subtext) {
+    <p class="stat-sub">{{ subtext }}</p>
+  }
+</article>

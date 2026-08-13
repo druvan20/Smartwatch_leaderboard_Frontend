@@ -1,0 +1,157 @@
+<section class="page-container devices-page">
+  <header class="page-header">
+    <div>
+      <h1>Devices</h1>
+      <p>Register and manage smartwatch devices</p>
+    </div>
+    <a mat-flat-button color="primary" class="register-btn" routerLink="/admin/devices/new">
+      + Register Device
+    </a>
+  </header>
+
+  @if (showSuccess()) {
+    <div class="success-banner app-card" role="status">
+      <div>
+        <strong>Success</strong>
+        <p>Device registered successfully!</p>
+      </div>
+      <button type="button" class="dismiss" (click)="dismissSuccess()" aria-label="Dismiss">×</button>
+    </div>
+  }
+
+  @if (vm$ | async; as vm) {
+    <div class="toolbar app-card" [formGroup]="filterForm">
+      <div class="toolbar-search">
+        <app-search-filter formControlName="search" placeholder="Search devices..." />
+      </div>
+      <select
+        class="filter-select"
+        title="Manufacturer"
+        aria-label="Filter by manufacturer"
+        [value]="manufacturer()"
+        (change)="onManufacturerChange($event)"
+      >
+        <option value="">Manufacturer</option>
+        @for (m of manufacturers; track m) {
+          <option [value]="m">{{ m }}</option>
+        }
+      </select>
+      <select
+        class="filter-select"
+        title="Feature tag"
+        aria-label="Filter by feature tag"
+        [value]="tagFilter()"
+        (change)="onTagChange($event)"
+      >
+        <option value="">Filter by Tag</option>
+        @for (tag of featureTags; track tag) {
+          <option [value]="tag">{{ tag }}</option>
+        }
+      </select>
+      @if (!vm.loading && !vm.error) {
+        <span class="toolbar-count">{{ vm.data.totalElements }} devices</span>
+      }
+    </div>
+
+    @if (vm.loading) {
+      <div class="loading-wrap"><mat-spinner diameter="40" /></div>
+    } @else if (vm.error) {
+      <p class="error-state">Unable to load devices. Run <code>npm run mock-api</code> and sign in again.</p>
+    } @else {
+      <div class="table-card app-card">
+        <div class="table-wrap">
+          <table mat-table [dataSource]="vm.data.content" class="data-table">
+            <ng-container matColumnDef="id">
+              <th mat-header-cell *matHeaderCellDef>
+                <button type="button" class="sort-btn" (click)="toggleSort('id')">ID {{ sortMark('id') }}</button>
+              </th>
+              <td mat-cell *matCellDef="let d">{{ d.id }}</td>
+            </ng-container>
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>
+                <button type="button" class="sort-btn" (click)="toggleSort('name')">Device Name {{ sortMark('name') }}</button>
+              </th>
+              <td mat-cell *matCellDef="let d">{{ d.name }}</td>
+            </ng-container>
+            <ng-container matColumnDef="manufacturer">
+              <th mat-header-cell *matHeaderCellDef>
+                <button type="button" class="sort-btn" (click)="toggleSort('manufacturer')">Manufacturer {{ sortMark('manufacturer') }}</button>
+              </th>
+              <td mat-cell *matCellDef="let d">{{ d.manufacturer }}</td>
+            </ng-container>
+            <ng-container matColumnDef="featureTags">
+              <th mat-header-cell *matHeaderCellDef>Feature Tags</th>
+              <td mat-cell *matCellDef="let d">
+                <div class="tags-cell">
+                  @for (tag of d.featureTags.slice(0, 3); track tag) {
+                    <app-tag-chip [label]="tag" />
+                  }
+                  @if (d.featureTags.length > 3) {
+                    <span class="more-tags">+{{ d.featureTags.length - 3 }}</span>
+                  }
+                </div>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef class="actions-header">Actions</th>
+              <td mat-cell *matCellDef="let d">
+                <div class="actions-cell">
+                  <a
+                    class="action-btn edit-btn"
+                    [routerLink]="['/admin/devices', d.id, 'edit']"
+                    aria-label="Edit device"
+                  >
+                    <mat-icon>edit</mat-icon>
+                  </a>
+                  <button
+                    type="button"
+                    class="action-btn delete-btn"
+                    (click)="deleteDevice(d.id)"
+                    aria-label="Delete device"
+                  >
+                    <mat-icon>delete</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+          </table>
+        </div>
+        <footer class="table-footer">
+          <span>{{ pageRange(vm.data) }}</span>
+          <nav class="pagination" aria-label="Devices pagination">
+            <button
+              type="button"
+              class="page-nav"
+              [disabled]="vm.data.page === 0"
+              (click)="goToPage(vm.data.page - 1)"
+              aria-label="Previous page"
+            >
+              ‹
+            </button>
+            @for (p of pageNumbers(vm.data); track p) {
+              <button
+                type="button"
+                class="page-num"
+                [class.active]="p === vm.data.page"
+                (click)="goToPage(p)"
+              >
+                {{ p + 1 }}
+              </button>
+            }
+            <button
+              type="button"
+              class="page-nav"
+              [disabled]="vm.data.page >= vm.data.totalPages - 1"
+              (click)="goToPage(vm.data.page + 1)"
+              aria-label="Next page"
+            >
+              ›
+            </button>
+          </nav>
+        </footer>
+      </div>
+    }
+  }
+</section>

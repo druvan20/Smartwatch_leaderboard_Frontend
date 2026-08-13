@@ -1,0 +1,72 @@
+<section class="page-container device-form-page">
+  <p class="breadcrumb">Devices / {{ isEdit ? 'Edit Device' : 'Register Device' }}</p>
+  <h1 class="page-title">{{ isEdit ? 'Edit Device: ' + form.controls.name.value : 'Register New Device' }}</h1>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="form-card app-card" novalidate>
+    <app-labeled-field label="Device Name" inputId="device-name" [required]="true">
+      <input
+        id="device-name"
+        class="sw-input"
+        type="text"
+        formControlName="name"
+        placeholder="e.g. Pro Watch X1"
+      />
+    </app-labeled-field>
+
+    <app-labeled-field label="Manufacturer" inputId="device-manufacturer">
+      <select
+        id="device-manufacturer"
+        class="sw-input"
+        formControlName="manufacturer"
+        title="Manufacturer"
+        aria-labelledby="device-manufacturer-label"
+      >
+        <option value="" disabled>Select manufacturer...</option>
+        @for (m of manufacturers; track m) {
+          <option [value]="m">{{ m }}</option>
+        }
+      </select>
+    </app-labeled-field>
+
+    <app-feature-tag-selector formControlName="featureTags" label="Feature Tags" />
+
+    <section class="assign-users">
+      <h3>Assign Users <span class="optional">(optional)</span></h3>
+      <label class="search-label" for="user-search">Search users</label>
+      <div class="search-wrap">
+        <mat-icon class="search-icon" aria-hidden="true">search</mat-icon>
+        <input
+          id="user-search"
+          class="sw-input search-input"
+          type="search"
+          formControlName="userSearch"
+          placeholder="Search users..."
+        />
+      </div>
+      <div class="user-list">
+        @for (user of users; track user.id) {
+          <label class="user-row">
+            <mat-checkbox
+              [checked]="isUserAssigned(user.id)"
+              (change)="toggleUser(user.id, $event.checked === true)"
+            ></mat-checkbox>
+            <div class="user-info">
+              <strong>{{ user.fullName }}</strong>
+              <span>{{ user.email }}</span>
+            </div>
+            <span class="status" [class.assigned]="isUserAssigned(user.id)">
+              {{ isUserAssigned(user.id) ? 'Assigned' : 'Not assigned' }}
+            </span>
+          </label>
+        }
+      </div>
+    </section>
+
+    <div class="form-actions">
+      <a class="btn-cancel" routerLink="/admin/devices">Cancel</a>
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        {{ isEdit ? 'Save Changes' : 'Register Device' }}
+      </button>
+    </div>
+  </form>
+</section>

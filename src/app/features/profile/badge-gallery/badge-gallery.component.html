@@ -1,0 +1,38 @@
+<section class="badge-gallery">
+  <h3>My Rewards &amp; Badges</h3>
+  <p class="sub">Earned badges</p>
+  <div class="earned-grid">
+    @for (badge of earned(); track badge.name) {
+      <article class="badge-card earned" [class]="badge.color">
+        <span class="icon" aria-hidden="true">★</span>
+        <div>
+          <strong>{{ badge.name }}</strong>
+          <p>{{ badge.description }}</p>
+          <small>
+            {{ badge.earnedAt | date: 'mediumDate' }}
+            @if (badge.challengeName) {
+              · {{ badge.challengeName }}
+            }
+          </small>
+        </div>
+      </article>
+    } @empty {
+      <p class="empty">No badges earned yet. Log activity and join challenges to unlock rewards.</p>
+    }
+  </div>
+
+  @if (locked().length) {
+    <p class="sub locked-label">Locked</p>
+    <div class="locked-grid">
+      @for (badge of locked(); track badge.id) {
+        <article class="badge-card locked">
+          <span class="icon" aria-hidden="true">☐</span>
+          <div>
+            <strong>{{ badge.name }}</strong>
+            <p>{{ badge.description }} <em>(locked)</em></p>
+          </div>
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,103 @@
+.labeled-field {
+  display: block;
+  width: 100%;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--sw-text);
+}
+
+.required {
+  color: #ef4444;
+}
+
+.optional {
+  color: var(--sw-text-muted);
+  font-weight: 400;
+  margin-left: 0.25rem;
+}
+
+.field-control {
+  width: 100%;
+}
+
+:host ::ng-deep .mat-mdc-form-field {
+  width: 100%;
+}
+
+:host ::ng-deep .mdc-text-field--outlined {
+  --mdc-outlined-text-field-container-shape: 8px;
+  background: var(--sw-input-bg);
+}
+
+/* Oval / pill inputs (login & signup) */
+:host(.labeled-field--pill) ::ng-deep {
+  .mat-mdc-form-field {
+    width: 100%;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    border-radius: 9999px;
+    overflow: hidden;
+  }
+
+  .mdc-text-field--outlined {
+    --mdc-outlined-text-field-container-shape: 9999px;
+    border-radius: 9999px;
+    background: var(--sw-input-bg);
+    height: 48px;
+    padding-inline: 4px;
+  }
+
+  .mdc-text-field--outlined .mdc-notched-outline__leading {
+    border-start-start-radius: 9999px;
+    border-end-start-radius: 9999px;
+    width: 28px !important;
+  }
+
+  .mdc-text-field--outlined .mdc-notched-outline__trailing {
+    border-start-end-radius: 9999px;
+    border-end-end-radius: 9999px;
+  }
+
+  .mdc-text-field--outlined .mdc-notched-outline__notch {
+    border-top: none !important;
+    max-width: 0 !important;
+    padding: 0 !important;
+  }
+
+  .mdc-text-field--outlined.mdc-text-field--with-trailing-icon .mdc-notched-outline__trailing {
+    border-start-end-radius: 9999px;
+    border-end-end-radius: 9999px;
+  }
+
+  .mat-mdc-form-field-infix {
+    min-height: 48px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .mat-mdc-form-field-icon-suffix {
+    padding-inline-end: 8px;
+  }
+
+  .mat-mdc-select-trigger {
+    height: 48px;
+  }
+}
+
+.field-hint {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: var(--sw-text-muted);
+}
+
+.field-error {
+  margin: 0.2rem 0 0;
+  font-size: 0.78rem;
+  color: #ef4444;
+}

@@ -1,0 +1,70 @@
+<section class="page-container page-shell user-tasks">
+  <header class="page-header">
+    <div>
+      <h1>My Tasks</h1>
+      <p>Track your progress and earn points</p>
+    </div>
+  </header>
+
+  @if (vm$ | async; as vm) {
+    @if (!vm.loading && !vm.error) {
+      <div class="stats-bar app-card">
+        <div><strong>{{ summary(vm.data).activeTasks }}</strong><span>Active Tasks</span></div>
+        <div><strong>{{ summary(vm.data).completedTasks }}</strong><span>Completed</span></div>
+        <div><strong>{{ summary(vm.data).totalPoints }}</strong><span>Total Points</span></div>
+      </div>
+    }
+
+    <div class="toolbar app-card">
+      <app-search-filter [formControl]="searchControl" placeholder="Search tasks..." />
+      <label class="sort-field">
+        Sort
+        <select [value]="sortColumn()" (change)="onSortFieldChange($any($event.target).value)">
+          <option value="name">Name</option>
+          <option value="targetSteps">Steps</option>
+          <option value="progressPercent">Progress</option>
+        </select>
+      </label>
+      <div class="filter-group">
+        <button mat-stroked-button type="button" [class.active]="statusFilter() === 'all'" (click)="setFilter('all')">All</button>
+        <button mat-stroked-button type="button" [class.active]="statusFilter() === 'active'" (click)="setFilter('active')">Active</button>
+        <button mat-stroked-button type="button" [class.active]="statusFilter() === 'completed'" (click)="setFilter('completed')">Completed</button>
+      </div>
+    </div>
+
+    @if (vm.loading) {
+      <div class="loading-wrap"><mat-spinner diameter="40" /></div>
+    } @else if (vm.error) {
+      <p class="error-state">Unable to load tasks. Please try again.</p>
+    } @else if (displayItems().length === 0) {
+      <p class="empty-state">No tasks found.</p>
+    } @else {
+      <div class="task-grid">
+        @for (task of displayItems(); track task.id) {
+          <article class="task-card app-card">
+            <div class="task-card__head">
+              <h3>{{ task.name }}</h3>
+              <app-status-badge [displayStatus]="statusFor(task)" />
+            </div>
+            @for (tag of task.requiredTags; track tag) {
+              <app-tag-chip [label]="tag" />
+            }
+            <p class="progress-text">{{ task.currentSteps }} / {{ task.targetSteps }} steps</p>
+            <p class="points">{{ getPoints(task) }} pts</p>
+            <div class="progress-bar"><span [style.width.%]="task.progressPercent"></span></div>
+            <p class="percent">{{ task.progressPercent }}% @if (task.completed) { · Done }</p>
+            <a mat-stroked-button [routerLink]="['/tasks', task.id]">View Details</a>
+          </article>
+        }
+      </div>
+
+      @if (hasMore()) {
+        <div appInfiniteScrollAnchor (scrolled)="loadMore()" class="scroll-sentinel">
+          @if (loadingMore()) {
+            <mat-spinner diameter="28" />
+          }
+        </div>
+      }
+    }
+  }
+</section>

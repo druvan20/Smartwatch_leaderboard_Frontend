@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Smartwatch LB</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <script>
+    (function () {
+      var stored = localStorage.getItem('sw_theme');
+      var dark = stored === 'dark';
+      var themeClass = dark ? 'theme-dark' : 'theme-light';
+      document.documentElement.className = themeClass;
+      document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+    })();
+  </script>
+</head>
+<body class="theme-light">
+  <app-root></app-root>
+</body>
+</html>

@@ -1,0 +1,6 @@
+@if (showNavbar()) {
+  <app-navbar />
+}
+<main [class.auth-route]="!showNavbar()">
+  <router-outlet />
+</main>

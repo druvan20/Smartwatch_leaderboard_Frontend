@@ -1,0 +1,128 @@
+@use './styles/tokens';
+@use './app/shared/styles/responsive';
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, Roboto, 'Helvetica Neue', sans-serif;
+  background: var(--sw-bg);
+  color: var(--sw-text);
+}
+
+html.theme-light,
+html.theme-dark,
+body.theme-light,
+body.theme-dark {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Material surfaces follow app tokens in dark mode */
+html.theme-dark {
+  .mat-mdc-card {
+    background: var(--sw-surface);
+    color: var(--sw-text);
+  }
+
+  .mat-mdc-card-title {
+    color: var(--sw-text);
+  }
+
+  .mat-mdc-card-subtitle,
+  .mat-mdc-card-content p {
+    color: var(--sw-text-muted);
+  }
+
+  .mat-mdc-table {
+    background: var(--sw-surface);
+    color: var(--sw-text);
+  }
+
+  .mat-mdc-header-row,
+  .mat-mdc-row {
+    background: var(--sw-surface);
+  }
+
+  .mat-mdc-header-cell {
+    color: var(--sw-text-muted);
+  }
+
+  .mat-mdc-cell {
+    color: var(--sw-text);
+  }
+
+  .mat-mdc-paginator {
+    background: var(--sw-surface);
+    color: var(--sw-text-muted);
+  }
+
+  .mat-mdc-form-field {
+    --mdc-outlined-text-field-outline-color: var(--sw-border);
+    --mdc-outlined-text-field-label-text-color: var(--sw-text-muted);
+    --mdc-outlined-text-field-input-text-color: var(--sw-text);
+    --mdc-outlined-text-field-input-text-placeholder-color: var(--sw-text-muted);
+    --mat-form-field-container-text-color: var(--sw-text);
+  }
+
+  .mat-mdc-outlined-button:not(.active) {
+    --mdc-outlined-button-label-text-color: var(--sw-text);
+    --mdc-outlined-button-outline-color: var(--sw-border);
+  }
+
+  .mat-mdc-chip.mat-mdc-standard-chip {
+    --mdc-chip-label-text-color: var(--sw-text);
+  }
+}
+
+a {
+  color: inherit;
+}
+
+.page-container {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 1.25rem auto;
+}
+
+.app-card {
+  border-radius: var(--sw-radius-lg);
+  background: var(--sw-surface);
+  border: 1px solid var(--sw-border);
+  box-shadow: var(--sw-shadow);
+}
+
+.mat-mdc-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-outlined-button {
+  letter-spacing: 0.01em;
+}
+
+.sort-btn {
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.toast-success .mdc-snackbar__surface {
+  background: #16a34a !important;
+  color: #fff !important;
+}
+
+.toast-error .mdc-snackbar__surface {
+  background: #dc2626 !important;
+  color: #fff !important;
+}

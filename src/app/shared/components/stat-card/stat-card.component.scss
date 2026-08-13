@@ -1,0 +1,43 @@
+.stat-card {
+  padding: 1rem 1.1rem;
+  border-top: 4px solid var(--sw-primary);
+
+  &[data-accent='orange'] {
+    border-top-color: #f59e0b;
+  }
+  &[data-accent='green'] {
+    border-top-color: #22c55e;
+  }
+  &[data-accent='purple'] {
+    border-top-color: #a855f7;
+  }
+  &[data-accent='yellow'] {
+    border-top-color: #eab308;
+  }
+
+  &.compact {
+    padding: 0.75rem;
+    .stat-value {
+      font-size: 1.35rem;
+    }
+  }
+}
+
+.stat-value {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--sw-text);
+}
+
+.stat-label {
+  margin: 0.2rem 0 0;
+  font-size: 0.85rem;
+  color: var(--sw-text-muted);
+}
+
+.stat-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.78rem;
+  color: var(--sw-success, #16a34a);
+}

@@ -1,0 +1,31 @@
+<aside class="brand-panel">
+  <div class="brand-panel__top">
+    <app-logo />
+  </div>
+
+  <div class="brand-panel__content">
+    <h1>Track. Compete. Achieve.</h1>
+    <p class="subtitle">Your personal fitness leaderboard.</p>
+
+    <ul class="feature-list">
+      <li><span class="bullet"></span>Complete daily fitness tasks</li>
+      <li><span class="bullet"></span>Compete in global challenges</li>
+      <li><span class="bullet"></span>Live leaderboard rankings</li>
+      <li><span class="bullet"></span>Sync your smartwatch data</li>
+    </ul>
+  </div>
+
+  <div class="brand-panel__footer">
+    <span class="powered-pill">Powered by Spring Boot + Angular</span>
+  </div>
+
+  <div class="brand-panel__shape" aria-hidden="true"></div>
+</aside>
+
+<div class="mobile-brand-header">
+  <app-logo />
+  <p class="mobile-brand-header__title">{{ mobileTitle }}</p>
+  @if (mobileSubtitle) {
+    <p class="mobile-brand-header__subtitle">{{ mobileSubtitle }}</p>
+  }
+</div>

@@ -1,0 +1,120 @@
+.brand-panel {
+  position: relative;
+  background: var(--sw-sidebar);
+  color: #fff;
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.brand-panel__top {
+  position: relative;
+  z-index: 2;
+}
+
+.brand-panel__content {
+  position: relative;
+  z-index: 2;
+  margin-top: 3.5rem;
+  max-width: 320px;
+}
+
+.brand-panel h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.4vw, 2.35rem);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin: 0.75rem 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.98rem;
+}
+
+.feature-list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.feature-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(147, 197, 253, 0.95);
+  flex-shrink: 0;
+}
+
+.brand-panel__footer {
+  margin-top: auto;
+  position: relative;
+  z-index: 2;
+  padding-top: 2rem;
+}
+
+.powered-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.55);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.brand-panel__shape {
+  position: absolute;
+  right: -40px;
+  top: 18%;
+  width: 280px;
+  height: 420px;
+  border-radius: 50% 50% 40% 60%;
+  background: linear-gradient(145deg, rgba(96, 165, 250, 0.35), rgba(37, 99, 235, 0.15));
+  transform: rotate(-18deg);
+  z-index: 1;
+}
+
+.mobile-brand-header {
+  display: none;
+  background: var(--sw-sidebar);
+  color: #fff;
+  padding: 1.25rem 1rem 1.5rem;
+  text-align: center;
+}
+
+.mobile-brand-header__title {
+  margin: 0.75rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.mobile-brand-header__subtitle {
+  margin: 0.35rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 900px) {
+  .brand-panel {
+    display: none;
+  }
+
+  .mobile-brand-header {
+    display: block;
+  }
+}

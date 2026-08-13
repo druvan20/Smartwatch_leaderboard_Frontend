@@ -1,0 +1,85 @@
+<section class="admin-profile-page page-shell">
+  <header class="page-header">
+    <div>
+      <h1>Admin Profile &amp; Platform Controls</h1>
+      <p class="meta">GET /rank · GET /game · Trigger ranking and gamification jobs</p>
+    </div>
+  </header>
+
+  <div class="admin-grid">
+    <aside class="admin-card app-card">
+      <div class="avatar">AD</div>
+      <span class="role-pill">ADMIN</span>
+      <h2>{{ user()?.fullName ?? 'Admin User' }}</h2>
+      <p class="email">{{ user()?.email }}</p>
+      <ul class="meta-list">
+        <li><span>Role</span><strong>Administrator</strong></li>
+        <li><span>Platform</span><strong>Smartwatch LB</strong></li>
+        <li><span>Users Managed</span><strong>20</strong></li>
+        <li><span>Active Challenges</span><strong>3</strong></li>
+      </ul>
+    </aside>
+
+    <div class="controls-col">
+      <section class="jobs-section">
+        <h2>Platform Job Controls</h2>
+        <div class="job-cards">
+          <article class="job-card rank">
+            <h3>Ranking Calculation Job</h3>
+            <p>GET /rank · Recalculates user rankings from all activity data.</p>
+            @if (platformJobs(); as jobs) {
+              <p class="job-status">
+                Last run: {{ formatJobTime(jobs.rank.lastRun) }} · Status: ✓ {{ jobs.rank.status }} ·
+                {{ jobs.rank.detail }}
+              </p>
+            }
+            <button mat-flat-button color="primary" type="button" (click)="triggerRank()" [disabled]="rankRunning()">
+              @if (rankRunning()) {
+                <mat-spinner diameter="18" />
+              } @else {
+                Trigger Now
+              }
+            </button>
+            @if (rankMessage()) {
+              <p class="job-msg">{{ rankMessage() }}</p>
+            }
+          </article>
+
+          <article class="job-card game">
+            <h3>Gamification &amp; Badging Job</h3>
+            <p>GET /game · Evaluates badge criteria and awards rewards.</p>
+            @if (platformJobs(); as jobs) {
+              <p class="job-status">
+                Last run: {{ formatJobTime(jobs.game.lastRun) }} · Status: ✓ {{ jobs.game.status }} ·
+                {{ jobs.game.detail }}
+              </p>
+            }
+            <button mat-flat-button class="game-btn" type="button" (click)="triggerGame()" [disabled]="gameRunning()">
+              @if (gameRunning()) {
+                <mat-spinner diameter="18" />
+              } @else {
+                Trigger Now
+              }
+            </button>
+            @if (lastGameMessage()) {
+              <p class="job-msg">{{ lastGameMessage() }}</p>
+            }
+          </article>
+        </div>
+      </section>
+
+      <section class="catalog-section app-card">
+        <h2>Badge Catalog</h2>
+        <ul class="catalog-list">
+          @for (badge of badgeCatalog; track badge.id) {
+            <li [class]="badge.color">
+              <span class="star" aria-hidden="true">★</span>
+              <strong>{{ badge.name }}</strong>
+              <span>— {{ badge.description }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+    </div>
+  </div>
+</section>

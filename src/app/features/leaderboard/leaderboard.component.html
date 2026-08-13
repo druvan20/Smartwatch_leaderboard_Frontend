@@ -1,0 +1,169 @@
+<section class="leaderboard-page page-shell">
+  <header class="page-header">
+    <div>
+      <h1>Leaderboard</h1>
+      @if (isAdmin()) {
+        <p class="meta">{{ metaLine() }}</p>
+      } @else {
+        <p class="meta rank-hint">{{ userRankHint() }}</p>
+      }
+    </div>
+    @if (isAdmin()) {
+      <button mat-flat-button color="primary" type="button" class="trigger-btn" (click)="triggerRank()">
+        <mat-icon aria-hidden="true">play_arrow</mat-icon>
+        Trigger Ranking Job
+      </button>
+    }
+  </header>
+
+  <div class="toolbar app-card">
+    <mat-form-field appearance="outline" class="challenge-select">
+      <mat-label>Challenge</mat-label>
+      <mat-select
+        [value]="selectedChallengeId()"
+        (valueChange)="onChallengeChange($event)"
+        [disabled]="viewMode() === 'global'"
+      >
+        @for (c of challenges(); track c.id) {
+          <mat-option [value]="c.id">{{ c.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <div class="view-toggle">
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.active]="viewMode() === 'challenge'"
+        (click)="onViewModeChange('challenge')"
+      >
+        By challenge
+      </button>
+      <button
+        type="button"
+        class="toggle-btn"
+        [class.active]="viewMode() === 'global'"
+        (click)="onViewModeChange('global')"
+      >
+        Global
+      </button>
+    </div>
+  </div>
+
+  @if (rankMessage()) {
+    <div class="success-banner app-card" role="status">
+      <div>
+        <strong>Ranking Job Completed</strong>
+        <p>{{ rankMessage() }}</p>
+      </div>
+      <button type="button" class="dismiss" (click)="dismissRankMessage()" aria-label="Dismiss">×</button>
+    </div>
+  }
+
+  @if (!isAdmin() && topThree().length) {
+    <div class="podium">
+      @for (slot of topThree(); track slot.userId) {
+        <article class="podium-card" [class.place-1]="slot.rank === 1" [class.place-2]="slot.rank === 2" [class.place-3]="slot.rank === 3">
+          <span class="podium-rank">#{{ slot.rank }}</span>
+          <span class="podium-avatar" [class]="avatarTone(slot.rank)">{{ initials(slot.fullName) }}</span>
+          <h3>{{ slot.fullName.split(' ')[0] }}</h3>
+          <p class="podium-pts">{{ slot.totalPoints | number }} pts</p>
+        </article>
+      }
+    </div>
+  }
+
+  @if (!isAdmin() && currentUserEntry(); as me) {
+    <div class="you-banner app-card">
+      <span
+        >Your Position: #{{ me.rank }} — {{ me.fullName }} — {{ me.totalPoints | number }} pts —
+        {{ me.region }}</span
+      >
+      @if (me.trend === 'up') {
+        <span class="you-trend up">▲ +2 this week</span>
+      } @else {
+        <span class="you-trend down">▼ −1 this week</span>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="state">Loading rankings…</p>
+  } @else {
+    <div class="table-card app-card">
+      <table class="rank-table">
+        <thead>
+          <tr>
+            <th><button type="button" class="sort-btn" (click)="toggleSort('rank')">Rank {{ sortMark('rank') }}</button></th>
+            <th><button type="button" class="sort-btn" (click)="toggleSort('fullName')">Name {{ sortMark('fullName') }}</button></th>
+            <th>Region</th>
+            <th><button type="button" class="sort-btn" (click)="toggleSort('totalPoints')">Points {{ sortMark('totalPoints') }}</button></th>
+            <th><button type="button" class="sort-btn" (click)="toggleSort('activities')">Activities {{ sortMark('activities') }}</button></th>
+            <th>Badges</th>
+            <th>Trend</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of entries(); track row.userId; let i = $index) {
+            <tr [class.highlight-row]="isCurrentUser(row)">
+              <td><app-rank-badge [rank]="row.rank" /></td>
+              <td class="name-cell">
+                <span class="avatar" [class]="avatarTone(i)">{{ initials(row.fullName) }}</span>
+                <span class="name-block">
+                  <span class="name-text">{{ row.fullName }}</span>
+                  <span class="contact-mask">{{ contactMask(row) | mask }}</span>
+                </span>
+              </td>
+              <td><span class="region-pill">{{ row.region }}</span></td>
+              <td class="points-cell">
+                <span class="points-value">{{ row.totalPoints | number }}</span>
+                <span class="points-bar" [style.width.%]="pointsWidth(row.totalPoints)"></span>
+              </td>
+              <td>{{ row.activities }}</td>
+              <td class="stars">
+                @for (s of starRange(row.badges); track s) {
+                  <mat-icon>star</mat-icon>
+                }
+              </td>
+              <td>
+                @if (row.trend === 'up') {
+                  <mat-icon class="trend up" aria-label="Rank up">arrow_drop_up</mat-icon>
+                } @else {
+                  <mat-icon class="trend down" aria-label="Rank down">arrow_drop_down</mat-icon>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <footer class="table-footer">
+      <span>Showing {{ pageStart() }}–{{ pageEnd() }} of {{ totalElements() }} ranked users</span>
+      <nav class="pagination" aria-label="Leaderboard pagination">
+        <button
+          type="button"
+          class="page-nav"
+          [disabled]="page() === 0"
+          (click)="goToPage(page() - 1)"
+          aria-label="Previous page"
+        >
+          ‹
+        </button>
+        @for (p of pageNumbers(); track p) {
+          <button type="button" class="page-num" [class.active]="p === page()" (click)="goToPage(p)">
+            {{ p + 1 }}
+          </button>
+        }
+        <button
+          type="button"
+          class="page-nav"
+          [disabled]="page() >= totalPages() - 1"
+          (click)="goToPage(page() + 1)"
+          aria-label="Next page"
+        >
+          ›
+        </button>
+      </nav>
+    </footer>
+  }
+</section>

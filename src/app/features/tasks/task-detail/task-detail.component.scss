@@ -1,0 +1,27 @@
+.breadcrumb {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  color: var(--sw-primary);
+  text-decoration: none;
+}
+
+.detail-card {
+  margin-bottom: 1rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.participants-table {
+  width: 100%;
+}
+
+.loading-wrap,
+.error-state {
+  text-align: center;
+  padding: 2rem;
+}

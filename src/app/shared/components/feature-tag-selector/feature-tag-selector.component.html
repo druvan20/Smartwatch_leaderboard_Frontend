@@ -1,0 +1,17 @@
+<div class="selector">
+  <p class="selector__label">{{ label }} <span class="req">*</span></p>
+  <ul
+    class="selector__grid"
+    cdkListbox
+    cdkListboxMultiple
+    [cdkListboxValue]="selectedValues"
+    (cdkListboxValueChange)="onListboxChange($event)"
+    [cdkListboxDisabled]="disabled"
+  >
+    @for (tag of allTags; track tag) {
+      <li class="selector__chip" [cdkOption]="tag" [class.selected]="isSelected(tag)">
+        {{ tag }}
+      </li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,56 @@
+<app-auth-layout>
+  <div class="auth-form-wrap">
+    <header class="auth-header">
+      <h2>Welcome back</h2>
+      <p>Sign in to your account</p>
+    </header>
+
+    @if (sessionExpiredMessage) {
+      <p class="session-expired" role="alert">{{ sessionExpiredMessage }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <app-labeled-field label="Email Address" fieldShape="pill" [required]="true" [error]="emailError">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <input matInput type="email" formControlName="email" placeholder="alex.smith@example.com" />
+        </mat-form-field>
+      </app-labeled-field>
+
+      <app-labeled-field label="Password" fieldShape="pill" [required]="true" [error]="passwordError">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <input
+            matInput
+            [type]="hidePassword ? 'password' : 'text'"
+            formControlName="password"
+            placeholder="••••••••"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="hidePassword = !hidePassword"
+            [attr.aria-label]="hidePassword ? 'Show password' : 'Hide password'"
+          >
+            <mat-icon>{{ hidePassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+          </button>
+        </mat-form-field>
+      </app-labeled-field>
+
+      <div class="form-row">
+        <mat-checkbox formControlName="rememberMe" color="primary">Remember me</mat-checkbox>
+        <a class="link" href="#">Forgot password?</a>
+      </div>
+
+      <button mat-flat-button color="primary" class="submit-btn" type="submit" [disabled]="loading">
+        {{ loading ? 'Signing In...' : 'Sign In' }}
+      </button>
+
+      <div class="divider"><span>or continue with</span></div>
+
+      <p class="footer-text">
+        Don't have an account?
+        <a routerLink="/register" class="link">Create Account →</a>
+      </p>
+    </form>
+  </div>
+</app-auth-layout>

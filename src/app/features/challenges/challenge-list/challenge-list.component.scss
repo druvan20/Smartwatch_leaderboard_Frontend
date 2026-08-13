@@ -1,0 +1,260 @@
+.scroll-sentinel {
+  display: flex;
+  justify-content: center;
+  padding: 0.75rem;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+  gap: 1rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.page-header p {
+  margin: 0.35rem 0 0;
+  color: var(--sw-text-muted);
+}
+
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+  background: var(--sw-primary);
+  color: #fff;
+}
+
+.stats-bar strong {
+  display: block;
+  font-size: 1.4rem;
+}
+
+.stats-bar span {
+  font-size: 0.85rem;
+  opacity: 0.92;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.filter-group {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.filter-group button.active {
+  background: var(--sw-primary) !important;
+  color: #fff !important;
+  border-color: var(--sw-primary) !important;
+}
+
+.scope-filters {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.scope-pill {
+  border: 1px solid var(--sw-border);
+  background: var(--sw-surface);
+  border-radius: 999px;
+  padding: 0.3rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  text-transform: uppercase;
+
+  &.global.active {
+    background: #1e3a8a;
+    color: #fff;
+    border-color: #1e3a8a;
+  }
+
+  &.regional.active {
+    background: #92400e;
+    color: #fff;
+    border-color: #92400e;
+  }
+
+  &.friendly.active {
+    background: #6d28d9;
+    color: #fff;
+    border-color: #6d28d9;
+  }
+}
+
+.count-label {
+  margin-left: auto;
+  font-size: 0.88rem;
+  color: var(--sw-text-muted);
+}
+
+.data-table {
+  width: 100%;
+}
+
+.desc-cell {
+  max-width: 12rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.edit-btn {
+  color: var(--sw-primary) !important;
+}
+
+.delete-btn {
+  color: var(--sw-danger) !important;
+}
+
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem 0;
+  font-size: 0.88rem;
+  color: var(--sw-text-muted);
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.challenge-card {
+  padding: 1rem 1rem 0.85rem;
+  border-top: 4px solid var(--sw-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+
+  &.border-global {
+    border-top-color: #1e3a8a;
+  }
+
+  &.border-regional {
+    border-top-color: #92400e;
+  }
+
+  &.border-friendly {
+    border-top-color: #6d28d9;
+  }
+}
+
+.challenge-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.challenge-card__head h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.challenge-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.region-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--sw-text-muted);
+  border: 1px solid var(--sw-border);
+  border-radius: 999px;
+  padding: 0.12rem 0.5rem;
+}
+
+.challenge-card__desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--sw-text-muted);
+  line-height: 1.4;
+}
+
+.challenge-card__meta {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--sw-text-muted);
+}
+
+.challenge-card__foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.expiry-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sw-success);
+  background: var(--sw-success-bg);
+  border: 1px solid var(--sw-success-border);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+}
+
+.joined-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--sw-primary);
+  background: var(--sw-primary-light);
+  border-radius: 999px;
+  padding: 0.2rem 0.55rem;
+}
+
+.closed-pill {
+  font-size: 0.78rem;
+  color: var(--sw-text-muted);
+}
+
+.loading-wrap,
+.error-state,
+.empty-state {
+  text-align: center;
+  padding: 2rem;
+  color: var(--sw-text-muted);
+}
+
+@media (max-width: 768px) {
+  .stats-bar {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .count-label {
+    margin-left: 0;
+    width: 100%;
+    text-align: center;
+  }
+}

@@ -1,0 +1,123 @@
+.admin-users-page .page-header .meta {
+  margin: 0.35rem 0 0;
+  font-size: 0.82rem;
+  color: var(--sw-text-muted);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+
+  app-search-filter {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .region-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+
+    button.active {
+      border-color: var(--sw-primary);
+      color: var(--sw-primary);
+      background: color-mix(in srgb, var(--sw-primary) 10%, transparent);
+    }
+  }
+
+  .count {
+    margin-left: auto;
+    font-size: 0.85rem;
+    color: var(--sw-text-muted);
+  }
+}
+
+.table-wrap {
+  overflow-x: auto;
+  padding: 0.5rem;
+}
+
+.id-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+
+  &.purple {
+    background: #7c3aed;
+  }
+  &.rose {
+    background: #e11d48;
+  }
+  &.teal {
+    background: #0d9488;
+  }
+  &.amber {
+    background: #d97706;
+  }
+  &.indigo {
+    background: #4f46e5;
+  }
+}
+
+.region-pill {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: color-mix(in srgb, var(--sw-primary) 12%, transparent);
+  color: var(--sw-primary);
+}
+
+.points {
+  color: var(--sw-primary);
+  font-weight: 600;
+}
+
+.muted {
+  color: var(--sw-text-muted);
+  font-size: 0.88rem;
+}
+
+.stars {
+  display: inline-flex;
+  gap: 0.1rem;
+
+  .star-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: #d97706;
+  }
+}
+
+.table-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem 0.25rem;
+  font-size: 0.85rem;
+  color: var(--sw-text-muted);
+}
+
+.loading-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 2rem;
+}

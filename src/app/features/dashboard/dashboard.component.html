@@ -1,0 +1,164 @@
+<section class="dashboard-page page-shell">
+  @if (loading()) {
+    <p class="state">Loading dashboard…</p>
+  } @else if (progress(); as p) {
+    <header class="hero app-card">
+      <div class="hero-text">
+        <h1>{{ greeting() }}, {{ p.fullName.split(' ')[0] }}</h1>
+        <p class="hero-sub">
+          {{ today | date: 'EEEE, d MMM y' }} · {{ p.deviceName }}
+          {{ syncedLabel(p.deviceSyncedAt) }}
+        </p>
+      </div>
+      <div class="hero-stats">
+        <span><strong>{{ p.totalPoints | number }}</strong> Points</span>
+        <span><strong>#{{ p.globalRank }}</strong> Rank</span>
+        <span
+          ><strong>{{ p.tasksCompleted }}/{{ p.totalTasks }}</strong> Tasks</span
+        >
+      </div>
+    </header>
+
+    <div class="stat-row">
+      <app-stat-card
+        [value]="p.totalPoints.toLocaleString() + ' pts'"
+        label="Total Points"
+        subtext="+12% this week"
+        accent="blue"
+      />
+      <app-stat-card
+        [value]="'#' + p.globalRank"
+        label="Global Rank"
+        [subtext]="'of 20 active users'"
+        accent="orange"
+      />
+      <app-stat-card
+        [value]="p.tasksCompleted + ' / ' + p.totalTasks"
+        label="Tasks Completed"
+        [subtext]="
+          Math.round((p.tasksCompleted / Math.max(p.totalTasks, 1)) * 100) + '% completion rate'
+        "
+        accent="green"
+      />
+      <app-stat-card
+        [value]="'' + p.activeChallenges"
+        label="Active Challenges"
+        subtext="1 expiring in 2 days"
+        accent="purple"
+      />
+    </div>
+
+    <div class="main-grid">
+      <div class="main-left">
+        <section class="chart-card app-card">
+          <h2>Daily Steps — Last 14 Days</h2>
+          <div class="chart" role="img" aria-label="Daily steps chart">
+            <div class="chart-plot">
+              <div class="goal-line" aria-hidden="true" [style.bottom.px]="goalLineBottomPx()">
+                <span>10k goal</span>
+              </div>
+              @for (bar of chartBars(); track bar.activityDate ?? bar.id) {
+                <div class="bar-col" [class.today]="bar.today">
+                  @if (bar.today) {
+                    <span class="today-label">Today</span>
+                  }
+                  <div class="bar-track">
+                    <div
+                      class="bar"
+                      [class.high]="bar.tone === 'high'"
+                      [class.mid]="bar.tone === 'mid'"
+                      [class.low]="bar.tone === 'low'"
+                      [class.empty]="bar.tone === 'empty'"
+                      [style.height.px]="barHeightPx(bar.steps)"
+                    ></div>
+                  </div>
+                  <span class="bar-label">{{ bar.label }}</span>
+                </div>
+              }
+            </div>
+          </div>
+          <div class="legend">
+            <span class="high">≥10k steps</span>
+            <span class="mid">6k–10k</span>
+            <span class="low">&lt;6k</span>
+            <span class="goal">10k goal</span>
+          </div>
+        </section>
+
+        <section class="challenges-section">
+          <h2>Active Challenges</h2>
+          <div class="challenge-cards">
+            @for (c of challenges(); track c.id) {
+              <a class="challenge-mini app-card" [routerLink]="['/challenges', c.id]">
+                <h3>{{ c.name }}</h3>
+                <div class="pills">
+                  <span class="pill active">{{ c.status }}</span>
+                  <span class="pill scope">{{ c.scope }}</span>
+                </div>
+                <p class="rank-hint">Rank #{{ $index + 2 }}</p>
+              </a>
+            }
+          </div>
+        </section>
+      </div>
+
+      <aside class="main-right">
+        <section class="tasks-section app-card">
+          <h2>My Tasks</h2>
+          @for (task of taskProgress().slice(0, 4); track task.id) {
+            <div class="task-row">
+              <div class="task-head">
+                <span>{{ task.name }}</span>
+                <span class="pts">{{ task.points ?? 50 }} pts</span>
+              </div>
+              <div class="task-bar">
+                <span [style.width.%]="taskPercent(task)"></span>
+              </div>
+              <div class="task-meta">
+                <span>{{ taskPercent(task) }}%</span>
+                <span class="status" [class]="taskStatusClass(task)">{{ taskStatusLabel(task) }}</span>
+              </div>
+            </div>
+          }
+        </section>
+
+        <section class="rewards-section app-card">
+          <h2>My Rewards</h2>
+          <p class="sub">Earned Badges</p>
+          <div class="badges">
+            @for (reward of p.rewards; track reward; let i = $index) {
+              <span class="reward-badge" [class]="badgeClass(reward, i)">★ {{ reward }}</span>
+            }
+          </div>
+          <p class="badge-count">{{ p.rewards.length }} of 6 badges unlocked</p>
+        </section>
+
+        <div class="quick-actions">
+          <app-quick-action-card
+            title="Submit Activity"
+            description="Log today's smartwatch telemetry"
+            link="/activity/log"
+            icon="edit"
+          />
+          <app-quick-action-card
+            title="View Leaderboard"
+            description="See challenge rankings"
+            link="/leaderboard"
+            icon="leaderboard"
+          />
+          <app-quick-action-card
+            title="Browse Challenges"
+            description="Join or view active challenges"
+            link="/challenges"
+            icon="emoji_events"
+          />
+        </div>
+
+        <section class="recent-section">
+          <h2>Recent Activity</h2>
+          <app-recent-activity-list [activities]="p.activities.slice(0, 5)" />
+        </section>
+      </aside>
+    </div>
+  }
+</section>

@@ -1,0 +1,68 @@
+<section class="page-container">
+  @if (vm$ | async; as vm) {
+    @if (vm.loading) {
+      <div class="loading-wrap"><mat-spinner diameter="40" /></div>
+    } @else if (vm.error || !vm.task) {
+      <p class="error-state">Task not found.</p>
+      <a mat-stroked-button routerLink="/tasks">Back to Tasks</a>
+    } @else {
+      <a class="breadcrumb" routerLink="/tasks">Tasks</a>
+      <mat-card class="app-card detail-card">
+        <mat-card-header>
+          <mat-card-title>{{ vm.task.name }}</mat-card-title>
+          <mat-card-subtitle>{{ vm.task.description }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p><app-status-badge [displayStatus]="statusFor(vm.userTask, vm.task.active)" /></p>
+          @if (vm.userTask) {
+            <p>Your progress: <strong>{{ vm.userTask.currentSteps }} / {{ vm.task.targetSteps }}</strong> steps ({{ vm.userTask.progressPercent }}%)</p>
+          }
+          <p>Target steps: <strong>{{ vm.task.targetSteps }}</strong></p>
+          <p>Points: <strong>{{ vm.task.points }}</strong></p>
+          <p>Region: {{ vm.task.region }}</p>
+          <div class="tags">
+            @for (tag of vm.task.requiredTags; track tag) {
+              <app-tag-chip [label]="tag" />
+            }
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="app-card">
+        <mat-card-header>
+          <mat-card-title>Participants</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          @if (vm.participants) {
+            <table mat-table [dataSource]="vm.participants.content" class="participants-table">
+              <ng-container matColumnDef="fullName">
+                <th mat-header-cell *matHeaderCellDef>Name</th>
+                <td mat-cell *matCellDef="let row">{{ row.fullName }}</td>
+              </ng-container>
+              <ng-container matColumnDef="email">
+                <th mat-header-cell *matHeaderCellDef>Email</th>
+                <td mat-cell *matCellDef="let row">{{ row.email }}</td>
+              </ng-container>
+              <ng-container matColumnDef="region">
+                <th mat-header-cell *matHeaderCellDef>Region</th>
+                <td mat-cell *matCellDef="let row">{{ row.region }}</td>
+              </ng-container>
+              <ng-container matColumnDef="joinedAt">
+                <th mat-header-cell *matHeaderCellDef>Joined</th>
+                <td mat-cell *matCellDef="let row">{{ row.joinedAt | date: 'medium' }}</td>
+              </ng-container>
+              <tr mat-header-row *matHeaderRowDef="participantColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: participantColumns"></tr>
+            </table>
+            <mat-paginator
+              [length]="vm.participants.totalElements"
+              [pageIndex]="participantPage"
+              [pageSize]="participantSize"
+              (page)="onParticipantPage($event)"
+            />
+          }
+        </mat-card-content>
+      </mat-card>
+    }
+  }
+</section>
